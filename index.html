@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brianna's Chemistry Lab 🧪</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0c29;
+    --surface: #1a1540;
+    --card: #221e55;
+    --accent1: #ff6b9d;
+    --accent2: #00d4ff;
+    --accent3: #ffd93d;
+    --accent4: #6bffb8;
+    --text: #e8e4ff;
+    --muted: #9b97c5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ANIMATED BG */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(255,107,157,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(0,212,255,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse at 60% 80%, rgba(107,255,184,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* BUBBLES */
+  .bubble {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: float linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes float {
+    0% { transform: translateY(110vh) scale(0); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(135deg, rgba(255,107,157,0.15), rgba(0,212,255,0.15));
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+  }
+
+  header .emoji-row {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  header p {
+    font-size: 1.2rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  header .tagline {
+    display: inline-block;
+    margin-top: 15px;
+    background: rgba(255,107,157,0.2);
+    border: 1px solid var(--accent1);
+    border-radius: 50px;
+    padding: 8px 24px;
+    color: var(--accent1);
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,12,41,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 0 20px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 18px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover, nav a.active {
+    color: var(--accent2);
+    border-bottom-color: var(--accent2);
+  }
+
+  /* MAIN */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* SECTION */
+  .section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+  }
+  .section-subtitle {
+    color: var(--muted);
+    margin-bottom: 32px;
+    font-size: 1.05rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .card h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+  }
+
+  .card p { color: var(--muted); line-height: 1.7; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+
+  /* COLOR ACCENTS */
+  .pink { border-top: 4px solid var(--accent1); }
+  .blue { border-top: 4px solid var(--accent2); }
+  .yellow { border-top: 4px solid var(--accent3); }
+  .green { border-top: 4px solid var(--accent4); }
+  .c-pink { color: var(--accent1); }
+  .c-blue { color: var(--accent2); }
+  .c-yellow { color: var(--accent3); }
+  .c-green { color: var(--accent4); }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .badge-pink { background: rgba(255,107,157,0.2); color: var(--accent1); }
+  .badge-blue { background: rgba(0,212,255,0.2); color: var(--accent2); }
+  .badge-yellow { background: rgba(255,217,61,0.2); color: var(--accent3); }
+  .badge-green { background: rgba(107,255,184,0.2); color: var(--accent4); }
+
+  /* PERIODIC TABLE PREVIEW */
+  .element-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .element-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .element-card:hover {
+    transform: scale(1.08);
+    z-index: 2;
+  }
+  .element-card .num {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .element-card .sym {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+  .element-card .name {
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .element-card .mass {
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ELEMENT TOOLTIP */
+  .el-tooltip {
+    position: fixed;
+    background: var(--card);
+    border: 2px solid var(--accent2);
+    border-radius: 16px;
+    padding: 20px;
+    width: 260px;
+    z-index: 1000;
+    pointer-events: none;
+    display: none;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .el-tooltip h4 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: var(--accent2);
+  }
+  .el-tooltip p { font-size: 0.85rem; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+
+  /* FORMULAS */
+  .formula-box {
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 12px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    color: var(--accent2);
+  }
+
+  .formula-box .label {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* QUIZ */
+  .quiz-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .quiz-question {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    color: var(--accent3);
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .quiz-btn {
+    background: var(--surface);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 16px;
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .quiz-btn:hover { border-color: var(--accent2); color: var(--accent2); transform: translateY(-2px); }
+  .quiz-btn.correct { background: rgba(107,255,184,0.2); border-color: var(--accent4); color: var(--accent4); }
+  .quiz-btn.wrong { background: rgba(255,107,157,0.2); border-color: var(--accent1); color: var(--accent1); }
+
+  .quiz-feedback {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    display: none;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .next-btn {
+    margin-top: 16px;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    display: none;
+    transition: transform 0.2s;
+  }
+  .next-btn:hover { transform: scale(1.04); }
+
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface);
+    border-radius: 50px;
+    padding: 12px 24px;
+    margin-bottom: 24px;
+    font-weight: 800;
+  }
+  .score-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: var(--accent3);
+  }
+
+  /* PROGRESS */
+  .progress-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    border-radius: 50px;
+    transition: width 0.5s ease;
+  }
+
+  /* TABLE STYLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+  th {
+    background: rgba(0,212,255,0.1);
+    color: var(--accent2);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  tr:hover td { background: rgba(255,255,255,0.03); }
+
+  /* TIPS */
+  .tip-box {
+    background: rgba(255,217,61,0.08);
+    border-left: 4px solid var(--accent3);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .tip-box strong { color: var(--accent3); }
+  .tip-box p { color: var(--muted); margin-top: 6px; line-height: 1.6; }
+
+  /* REACTION DEMO */
+  .reaction-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 30px;
+    background: var(--surface);
+    border-radius: 16px;
+    margin: 20px 0;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+  }
+  .reactant, .product {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 100px;
+  }
+  .reactant { border: 2px solid var(--accent1); color: var(--accent1); }
+  .product { border: 2px solid var(--accent4); color: var(--accent4); }
+  .arrow { color: var(--accent3); font-size: 1.8rem; }
+  .plus { color: var(--muted); font-size: 1.5rem; }
+
+  /* ANIMATIONS */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%,100%{ opacity:1;} 50%{ opacity:0.5;} }
+
+  .atom-spin { animation: spin 8s linear infinite; }
+
+  /* WELCOME CARD */
+  .welcome-hero {
+    background: linear-gradient(135deg, rgba(255,107,157,0.15), rgba(0,212,255,0.15), rgba(107,255,184,0.1));
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .welcome-hero::before {
+    content: '⚗️';
+    position: absolute;
+    font-size: 8rem;
+    right: -20px;
+    top: -20px;
+    opacity: 0.08;
+  }
+  .welcome-hero h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--accent1), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .welcome-hero p { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+  .topic-btn {
+    display: inline-block;
+    margin: 8px 6px;
+    padding: 10px 20px;
+    background: var(--card);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+  .topic-btn:hover { border-color: var(--accent2); color: var(--accent2); transform: translateY(-2px); }
+
+  /* FUN FACTS */
+  .fact-card {
+    background: linear-gradient(135deg, rgba(255,107,157,0.1), rgba(107,255,184,0.1));
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .fact-card .num {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    color: rgba(255,255,255,0.05);
+  }
+  .fact-card h4 { color: var(--accent3); font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+  .fact-card p { color: var(--muted); line-height: 1.6; font-size: 0.95rem; }
+
+  /* LIST */
+  ul.styled { list-style: none; padding: 0; }
+  ul.styled li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--muted);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+  ul.styled li::before {
+    content: '→';
+    color: var(--accent2);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .quiz-options { grid-template-columns: 1fr; }
+    .reaction-demo { font-size: 1rem; }
+  }
+
+  /* FLASHCARD */
+  .fc-scene { perspective: 1000px; width: 100%; max-width: 600px; margin: 0 auto 28px; height: 240px; }
+  .fc-card {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(.4,2,.6,1);
+    cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0;
+    border-radius: 24px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 28px;
+    backface-visibility: hidden;
+    text-align: center;
+  }
+  .fc-front { background: linear-gradient(135deg, rgba(255,107,157,0.15), rgba(0,212,255,0.15)); border: 2px solid rgba(0,212,255,0.4); }
+  .fc-back { background: linear-gradient(135deg, rgba(107,255,184,0.15), rgba(255,217,61,0.1)); border: 2px solid rgba(107,255,184,0.4); transform: rotateY(180deg); }
+  .fc-front .label { color: var(--accent2); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+  .fc-back .label { color: var(--accent4); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+  .fc-front .question { font-family: 'Fredoka One', cursive; font-size: 1.5rem; color: var(--text); }
+  .fc-back .answer { color: var(--muted); font-size: 1rem; line-height: 1.7; white-space: pre-line; }
+  .fc-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .fc-btn {
+    border: none; border-radius: 50px; padding: 12px 24px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem;
+    cursor: pointer; transition: transform 0.15s;
+  }
+  .fc-btn:hover { transform: scale(1.06); }
+  .fc-btn.flip { background: linear-gradient(135deg, var(--accent2), var(--accent4)); color: #0f0c29; }
+  .fc-btn.prev { background: var(--card); color: var(--muted); border: 2px solid rgba(255,255,255,0.1); }
+  .fc-btn.next { background: linear-gradient(135deg, var(--accent1), var(--accent3)); color: #0f0c29; }
+  .fc-btn.shuffle { background: var(--card); color: var(--accent3); border: 2px solid var(--accent3); }
+
+  /* CALCULATOR */
+  .calc-tab-btns { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .calc-tab-btn {
+    padding: 10px 20px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.1);
+    background: var(--card); color: var(--muted); font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+  }
+  .calc-tab-btn.active { border-color: var(--accent2); color: var(--accent2); background: rgba(0,212,255,0.1); }
+  .calc-panel { display: none; }
+  .calc-panel.active { display: block; }
+  .calc-input-group { margin-bottom: 16px; }
+  .calc-input-group label { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+  .calc-input-group input, .calc-input-group select {
+    width: 100%; background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 12px 16px; color: var(--text);
+    font-family: 'Nunito', sans-serif; font-size: 1rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .calc-input-group input:focus, .calc-input-group select:focus { border-color: var(--accent2); }
+  .calc-input-group select option { background: var(--card); }
+  .calc-btn {
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    border: none; border-radius: 50px; padding: 14px 32px;
+    color: white; font-family: 'Nunito', sans-serif; font-weight: 800;
+    font-size: 1rem; cursor: pointer; transition: transform 0.2s;
+    margin-top: 8px;
+  }
+  .calc-btn:hover { transform: scale(1.04); }
+  .calc-result {
+    background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 14px; padding: 18px 22px; margin-top: 16px;
+    font-size: 1rem; color: var(--muted); min-height: 56px; line-height: 1.7;
+  }
+
+  /* EXPERIMENT */
+  .exp-btn {
+    background: linear-gradient(135deg, rgba(255,107,157,0.2), rgba(255,217,61,0.2));
+    border: 2px solid var(--accent1); border-radius: 16px; padding: 20px 24px;
+    color: var(--text); font-family: 'Nunito', sans-serif; font-weight: 800;
+    font-size: 1rem; cursor: pointer; transition: all 0.2s; text-align: left;
+    width: 100%; margin-bottom: 12px; display: flex; align-items: center; gap: 16px;
+  }
+  .exp-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(255,107,157,0.2); }
+  .exp-animation {
+    background: var(--surface); border-radius: 20px; padding: 28px;
+    margin-top: 20px; min-height: 200px; display: none;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .exp-animation.active { display: block; animation: fadeIn 0.4s ease; }
+
+  /* VIDEOS */
+  .video-card {
+    background: var(--card); border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08); transition: transform 0.2s;
+    text-decoration: none; display: block;
+  }
+  .video-card:hover { transform: translateY(-4px); }
+  .video-thumb {
+    background: linear-gradient(135deg, rgba(255,107,157,0.3), rgba(0,212,255,0.3));
+    height: 120px; display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .video-info { padding: 16px; }
+  .video-info h4 { font-family: 'Fredoka One', cursive; font-size: 1rem; margin-bottom: 6px; }
+  .video-info p { color: var(--muted); font-size: 0.85rem; }
+  .video-tag { display: inline-block; padding: 3px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; margin-top: 8px; background: rgba(0,212,255,0.2); color: var(--accent2); }
+
+  /* CHEATSHEET */
+  .cs-section { margin-bottom: 28px; }
+  .cs-section h3 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid rgba(255,255,255,0.08); }
+  .cs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .cs-item { background: var(--surface); border-radius: 12px; padding: 12px 14px; }
+  .cs-item .cs-label { font-size: 0.75rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .cs-item .cs-val { font-family: 'Fredoka One', cursive; color: var(--accent2); font-size: 1rem; }
+
+</style>
+</head>
+<body>
+
+<!-- Floating bubbles -->
+<script>
+  for(let i=0;i<18;i++){
+    const b=document.createElement('div');
+    b.className='bubble';
+    const size=Math.random()*50+10;
+    const colors=['rgba(255,107,157,0.3)','rgba(0,212,255,0.3)','rgba(107,255,184,0.3)','rgba(255,217,61,0.3)'];
+    b.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*4)]};animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*10}s;`;
+    document.body.appendChild(b);
+  }
+</script>
+
+<header>
+  <div class="emoji-row">🧪 ⚗️ 🔬 ⚡ 🌡️</div>
+  <h1>Brianna's Chemistry Lab</h1>
+  <p>Your personal Grade 10 chemistry guide — fun, simple & powerful</p>
+  <span class="tagline">✨ Made just for Brianna!</span>
+</header>
+
+<nav id="nav">
+  <a href="#" class="active" onclick="showSection('home',this)">🏠 Home</a>
+  <a href="#" onclick="showSection('atoms',this)">⚛️ Atoms</a>
+  <a href="#" onclick="showSection('periodic',this)">📊 Periodic Table</a>
+  <a href="#" onclick="showSection('bonding',this)">🔗 Bonding</a>
+  <a href="#" onclick="showSection('reactions',this)">🔥 Reactions</a>
+  <a href="#" onclick="showSection('stoich',this)">⚖️ Stoichiometry</a>
+  <a href="#" onclick="showSection('acids',this)">🧴 Acids & Bases</a>
+  <a href="#" onclick="showSection('states',this)">💧 States of Matter</a>
+  <a href="#" onclick="showSection('quiz',this)">🎯 Quiz Me!</a>
+  <a href="#" onclick="showSection('calculator',this)">🧮 Calculator</a>
+  <a href="#" onclick="showSection('flashcards',this)">🃏 Flashcards</a>
+  <a href="#" onclick="showSection('experiments',this)">🔬 Experiments</a>
+  <a href="#" onclick="showSection('videos',this)">📹 Videos</a>
+  <a href="#" onclick="showSection('cheatsheet',this)">📋 Cheat Sheet</a>
+  <a href="#" onclick="showSection('planner',this)">📅 Study Planner</a>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <div class="section active" id="home">
+    <div class="welcome-hero">
+      <h2>Welcome, Brianna! 👋</h2>
+      <p>Chemistry might feel scary at first, but it's actually the science of <em>everything around you</em> — from the food you eat to the air you breathe! This guide breaks down all your Grade 10 topics in a simple, fun way. Ready to explore?</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="fact-card">
+        <div class="num">1</div>
+        <h4>🤯 Did You Know?</h4>
+        <p>Your body contains about 7 billion billion billion atoms. That's 7,000,000,000,000,000,000,000,000,000 atoms!</p>
+      </div>
+      <div class="fact-card">
+        <div class="num">2</div>
+        <h4>💡 Fun Fact</h4>
+        <p>Diamonds and pencil graphite are both made of pure carbon — just arranged differently. Same element, totally different properties!</p>
+      </div>
+      <div class="fact-card">
+        <div class="num">3</div>
+        <h4>🌊 Cool Fact</h4>
+        <p>Water is the only substance that naturally exists in all three states — solid (ice), liquid, and gas (steam) — on Earth's surface.</p>
+      </div>
+    </div>
+
+    <div style="margin:32px 0;">
+      <h3 style="font-family:'Fredoka One',cursive;font-size:1.5rem;margin-bottom:16px;">📚 What You'll Learn</h3>
+      <div class="grid-2">
+        <div class="card pink">
+          <span class="badge badge-pink">Unit 1</span>
+          <h3 class="c-pink">⚛️ Atomic Structure</h3>
+          <p>Learn about protons, neutrons, electrons, and how atoms are built. Understand Bohr models and electron configuration.</p>
+        </div>
+        <div class="card blue">
+          <span class="badge badge-blue">Unit 2</span>
+          <h3 class="c-blue">📊 The Periodic Table</h3>
+          <p>Explore the 118 elements, their groups, periods, and the patterns that make chemistry predictable.</p>
+        </div>
+        <div class="card yellow">
+          <span class="badge badge-yellow">Unit 3</span>
+          <h3 class="c-yellow">🔗 Chemical Bonding</h3>
+          <p>Discover how atoms join together to form molecules using ionic, covalent, and metallic bonds.</p>
+        </div>
+        <div class="card green">
+          <span class="badge badge-green">Unit 4</span>
+          <h3 class="c-green">🔥 Chemical Reactions</h3>
+          <p>Understand how substances transform, balance equations, and identify reaction types.</p>
+        </div>
+        <div class="card pink">
+          <span class="badge badge-pink">Unit 5</span>
+          <h3 class="c-pink">⚖️ Stoichiometry</h3>
+          <p>Use mole calculations to predict how much of a product you'll get from a reaction.</p>
+        </div>
+        <div class="card blue">
+          <span class="badge badge-blue">Unit 6</span>
+          <h3 class="c-blue">🧴 Acids & Bases</h3>
+          <p>Learn the pH scale, strong vs weak acids/bases, and neutralization reactions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center;background:linear-gradient(135deg,rgba(255,107,157,0.1),rgba(0,212,255,0.1));">
+      <p style="font-size:1.3rem;font-weight:800;color:var(--accent3);">💡 Study Tip from Your Chemistry Guide</p>
+      <p style="margin-top:10px;color:var(--muted);font-size:1.05rem;">Start with atoms, then build up to reactions. Chemistry layers knowledge — understanding atoms makes bonding easier, and bonding makes reactions make sense!</p>
+    </div>
+  </div>
+
+  <!-- ATOMS -->
+  <div class="section" id="atoms">
+    <h2 class="section-title c-pink">⚛️ Atomic Structure</h2>
+    <p class="section-subtitle">The building blocks of ALL matter — let's break it down!</p>
+
+    <div class="grid-2">
+      <div class="card pink">
+        <h3 class="c-pink">What is an Atom?</h3>
+        <p>An atom is the <strong style="color:var(--text)">smallest unit of an element</strong> that still has the properties of that element. Everything you can touch, see, smell, or taste is made of atoms. They're incredibly tiny — millions of them fit on the period at the end of this sentence.</p>
+      </div>
+      <div class="card blue">
+        <h3 class="c-blue">The 3 Subatomic Particles</h3>
+        <table>
+          <tr><th>Particle</th><th>Location</th><th>Charge</th><th>Mass</th></tr>
+          <tr><td>⊕ Proton</td><td>Nucleus</td><td>+1</td><td>1 amu</td></tr>
+          <tr><td>○ Neutron</td><td>Nucleus</td><td>0</td><td>1 amu</td></tr>
+          <tr><td>⊖ Electron</td><td>Shells</td><td>-1</td><td>≈0</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card yellow" style="margin-top:20px;">
+      <h3 class="c-yellow">🔢 Key Numbers to Know</h3>
+      <div class="grid-2" style="margin-top:16px;">
+        <div>
+          <div class="formula-box">
+            <span class="label">Atomic Number</span>
+            Z = number of protons
+          </div>
+          <p style="color:var(--muted);font-size:0.9rem;padding:8px;">This defines WHAT element it is. Carbon always has 6 protons. Change the proton count = different element!</p>
+        </div>
+        <div>
+          <div class="formula-box">
+            <span class="label">Mass Number</span>
+            A = protons + neutrons
+          </div>
+          <p style="color:var(--muted);font-size:0.9rem;padding:8px;">Electrons barely have any mass, so we ignore them. A Carbon-12 atom has 6 protons + 6 neutrons = 12.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card green" style="margin-top:20px;">
+      <h3 class="c-green">🌀 Bohr Model — Electron Shells</h3>
+      <p style="color:var(--muted);margin-bottom:16px;">Electrons orbit the nucleus in shells (energy levels). Each shell holds a limited number of electrons:</p>
+      <div class="grid-3">
+        <div style="text-align:center;background:var(--surface);border-radius:12px;padding:16px;">
+          <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--accent1);">Shell 1</div>
+          <div style="color:var(--muted);font-size:0.9rem;">Max 2 electrons</div>
+          <div style="color:var(--accent3);font-weight:800;font-size:1.2rem;margin-top:8px;">⊖ ⊖</div>
+        </div>
+        <div style="text-align:center;background:var(--surface);border-radius:12px;padding:16px;">
+          <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--accent2);">Shell 2</div>
+          <div style="color:var(--muted);font-size:0.9rem;">Max 8 electrons</div>
+          <div style="color:var(--accent3);font-weight:800;font-size:1.2rem;margin-top:8px;">⊖⊖⊖⊖⊖⊖⊖⊖</div>
+        </div>
+        <div style="text-align:center;background:var(--surface);border-radius:12px;padding:16px;">
+          <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--accent4);">Shell 3</div>
+          <div style="color:var(--muted);font-size:0.9rem;">Max 18 electrons</div>
+          <div style="color:var(--accent3);font-weight:800;font-size:1rem;margin-top:8px;">(complex pattern)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3 class="c-blue">🔬 Isotopes — Same Element, Different Mass</h3>
+      <p style="color:var(--muted);margin-bottom:12px;">Isotopes are atoms of the same element with <strong style="color:var(--text)">different numbers of neutrons</strong>. They have the same atomic number but different mass numbers.</p>
+      <div class="grid-2">
+        <div style="background:var(--surface);border-radius:12px;padding:16px;">
+          <div style="color:var(--accent1);font-weight:800;">Carbon-12 (¹²C)</div>
+          <div style="color:var(--muted);font-size:0.9rem;margin-top:4px;">6 protons + 6 neutrons<br>Most common (98.9%)</div>
+        </div>
+        <div style="background:var(--surface);border-radius:12px;padding:16px;">
+          <div style="color:var(--accent3);font-weight:800;">Carbon-14 (¹⁴C)</div>
+          <div style="color:var(--muted);font-size:0.9rem;margin-top:4px;">6 protons + 8 neutrons<br>Used in radiocarbon dating!</div>
+        </div>
+      </div>
+      <div class="tip-box" style="margin-top:16px;">
+        <strong>📝 Memory Trick:</strong>
+        <p>Isotopes = "Iso" means same. Same protons, different neutrons. Think: iso = identical element, topes = different tops (mass)!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERIODIC TABLE -->
+  <div class="section" id="periodic">
+    <h2 class="section-title c-blue">📊 The Periodic Table</h2>
+    <p class="section-subtitle">118 elements — organized to reveal patterns! Hover over elements to learn more.</p>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card pink">
+        <h3 class="c-pink">📅 Periods (Rows)</h3>
+        <p>Horizontal rows. As you go across a period (left→right), atomic number increases by 1 each time. Elements change dramatically from metals to nonmetals to noble gases.</p>
+      </div>
+      <div class="card blue">
+        <h3 class="c-blue">📌 Groups (Columns)</h3>
+        <p>Vertical columns (1–18). Elements in the same group have <strong style="color:var(--text)">similar chemical properties</strong> because they have the same number of valence electrons!</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <h3 style="margin-bottom:16px;">🎨 Element Categories</h3>
+      <div class="grid-3">
+        <div style="background:rgba(255,107,157,0.15);border-radius:12px;padding:14px;border:1px solid rgba(255,107,157,0.3);">
+          <div style="color:var(--accent1);font-weight:800;font-size:1rem;">⚙️ Metals</div>
+          <div style="color:var(--muted);font-size:0.85rem;margin-top:6px;">Shiny, conduct heat/electricity, malleable. Examples: Iron (Fe), Gold (Au), Copper (Cu)</div>
+        </div>
+        <div style="background:rgba(107,255,184,0.15);border-radius:12px;padding:14px;border:1px solid rgba(107,255,184,0.3);">
+          <div style="color:var(--accent4);font-weight:800;font-size:1rem;">🌿 Nonmetals</div>
+          <div style="color:var(--muted);font-size:0.85rem;margin-top:6px;">Dull, poor conductors, brittle. Examples: Carbon (C), Oxygen (O), Nitrogen (N)</div>
+        </div>
+        <div style="background:rgba(255,217,61,0.15);border-radius:12px;padding:14px;border:1px solid rgba(255,217,61,0.3);">
+          <div style="color:var(--accent3);font-weight:800;font-size:1rem;">💫 Metalloids</div>
+          <div style="color:var(--muted);font-size:0.85rem;margin-top:6px;">In between! Semi-conductors. Examples: Silicon (Si), Germanium (Ge), Arsenic (As)</div>
+        </div>
+        <div style="background:rgba(0,212,255,0.15);border-radius:12px;padding:14px;border:1px solid rgba(0,212,255,0.3);">
+          <div style="color:var(--accent2);font-weight:800;font-size:1rem;">🎈 Noble Gases</div>
+          <div style="color:var(--muted);font-size:0.85rem;margin-top:6px;">Group 18. Full outer shells, very unreactive! He, Ne, Ar, Kr, Xe, Rn</div>
+        </div>
+        <div style="background:rgba(255,107,157,0.1);border-radius:12px;padding:14px;border:1px solid rgba(255,107,157,0.2);">
+          <div style="color:var(--accent1);font-weight:800;font-size:1rem;">💥 Alkali Metals</div>
+          <div style="color:var(--muted);font-size:0.85rem;margin-top:6px;">Group 1. Very reactive! 1 valence electron. Li, Na, K, Rb, Cs, Fr</div>
+        </div>
+        <div style="background:rgba(107,255,184,0.1);border-radius:12px;padding:14px;border:1px solid rgba(107,255,184,0.2);">
+          <div style="color:var(--accent4);font-weight:800;font-size:1rem;">🧂 Halogens</div>
+          <div style="color:var(--muted);font-size:0.85rem;margin-top:6px;">Group 17. Very reactive nonmetals! 7 valence electrons. F, Cl, Br, I, At</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:12px;">🔍 Common Elements (Hover for details!)</h3>
+    <div class="element-grid" id="elementGrid"></div>
+    <div class="el-tooltip" id="tooltip"></div>
+
+    <div class="card" style="margin-top:24px;">
+      <h3 class="c-yellow">📈 Periodic Trends</h3>
+      <table>
+        <tr><th>Trend</th><th>Across Period (→)</th><th>Down Group (↓)</th></tr>
+        <tr><td>Atomic Radius</td><td>Decreases ↓</td><td>Increases ↑</td></tr>
+        <tr><td>Ionization Energy</td><td>Increases ↑</td><td>Decreases ↓</td></tr>
+        <tr><td>Electronegativity</td><td>Increases ↑</td><td>Decreases ↓</td></tr>
+        <tr><td>Reactivity (Metals)</td><td>Decreases ↓</td><td>Increases ↑</td></tr>
+      </table>
+      <div class="tip-box">
+        <strong>🔑 Key Insight:</strong>
+        <p>Atomic radius decreases across a period because more protons pull electrons closer. Down a group, new shells are added, making atoms bigger!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BONDING -->
+  <div class="section" id="bonding">
+    <h2 class="section-title c-yellow">🔗 Chemical Bonding</h2>
+    <p class="section-subtitle">Atoms don't like being alone — here's how they stick together!</p>
+
+    <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(255,217,61,0.1),rgba(255,107,157,0.1));">
+      <h3 class="c-yellow">Why Do Atoms Bond?</h3>
+      <p style="color:var(--muted);line-height:1.7;">Atoms bond to become <strong style="color:var(--text)">more stable</strong>. The most stable state is having a <strong style="color:var(--text)">full outer shell</strong> (usually 8 electrons — the "octet rule"). Noble gases are already stable, which is why they don't react!</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card pink">
+        <span class="badge badge-pink">Type 1</span>
+        <h3 class="c-pink">⚡ Ionic Bonding</h3>
+        <p style="color:var(--muted);margin-bottom:12px;line-height:1.7;">Occurs between a <strong style="color:var(--text)">metal and nonmetal</strong>. One atom <strong style="color:var(--text)">gives electrons</strong> (becomes + ion) and the other <strong style="color:var(--text)">receives them</strong> (becomes − ion). The opposite charges attract!</p>
+        <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;">Na → Na⁺ + e⁻</div>
+          <div style="font-size:0.8rem;color:var(--muted);margin:6px 0;">Sodium loses 1 electron</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:1.2rem;">Cl + e⁻ → Cl⁻</div>
+          <div style="font-size:0.8rem;color:var(--muted);margin:6px 0;">Chlorine gains 1 electron</div>
+          <div style="color:var(--accent1);font-weight:800;margin-top:8px;">→ NaCl (Table Salt!)</div>
+        </div>
+        <ul class="styled" style="margin-top:12px;">
+          <li>High melting points</li>
+          <li>Conduct electricity when dissolved</li>
+          <li>Form crystal lattices</li>
+        </ul>
+      </div>
+
+      <div class="card blue">
+        <span class="badge badge-blue">Type 2</span>
+        <h3 class="c-blue">🤝 Covalent Bonding</h3>
+        <p style="color:var(--muted);margin-bottom:12px;line-height:1.7;">Occurs between <strong style="color:var(--text)">two nonmetals</strong>. Atoms <strong style="color:var(--text)">SHARE electrons</strong> instead of giving them away. This creates molecules!</p>
+        <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--accent2);">H — H</div>
+          <div style="font-size:0.8rem;color:var(--muted);margin:6px 0;">Single bond: 2 shared electrons</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--accent4);">O ═ O</div>
+          <div style="font-size:0.8rem;color:var(--muted);margin:6px 0;">Double bond: 4 shared electrons</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--accent3);">N ≡ N</div>
+          <div style="font-size:0.8rem;color:var(--muted);">Triple bond: 6 shared electrons</div>
+        </div>
+        <ul class="styled" style="margin-top:12px;">
+          <li>Usually lower melting points</li>
+          <li>Often don't conduct electricity</li>
+          <li>Can be gases, liquids, or solids</li>
+        </ul>
+      </div>
+
+      <div class="card green">
+        <span class="badge badge-green">Type 3</span>
+        <h3 class="c-green">🔩 Metallic Bonding</h3>
+        <p style="color:var(--muted);line-height:1.7;">Found in <strong style="color:var(--text)">metals only</strong>. Metal atoms release their outer electrons into a shared "sea of electrons" that flows freely. This explains why metals conduct electricity and heat so well!</p>
+        <div class="tip-box" style="margin-top:16px;">
+          <strong>🔑 Think of it like:</strong>
+          <p>Positive metal ions sitting in a sea of moving electrons — like a ball pit where the balls can flow freely around!</p>
+        </div>
+      </div>
+
+      <div class="card yellow">
+        <span class="badge badge-yellow">Polarity</span>
+        <h3 class="c-yellow">🧲 Polar vs Nonpolar</h3>
+        <p style="color:var(--muted);line-height:1.7;margin-bottom:12px;">In covalent bonds, if one atom pulls electrons more strongly (higher electronegativity), the bond becomes <strong style="color:var(--text)">polar</strong>.</p>
+        <div style="background:var(--surface);border-radius:12px;padding:14px;">
+          <div style="color:var(--accent3);font-weight:800;margin-bottom:8px;">Water (H₂O) is POLAR:</div>
+          <div style="color:var(--muted);font-size:0.9rem;">Oxygen pulls electrons toward itself → one end is δ− and the other is δ+. This makes water a great solvent!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3 class="c-pink">📝 Quick Comparison Table</h3>
+      <table>
+        <tr><th>Property</th><th>Ionic</th><th>Covalent</th><th>Metallic</th></tr>
+        <tr><td>Between</td><td>Metal + Nonmetal</td><td>Nonmetal + Nonmetal</td><td>Metal + Metal</td></tr>
+        <tr><td>Electrons</td><td>Transferred</td><td>Shared</td><td>Sea of electrons</td></tr>
+        <tr><td>Conducts electricity?</td><td>When dissolved</td><td>Usually no</td><td>Yes, always</td></tr>
+        <tr><td>Melting point</td><td>High</td><td>Usually low</td><td>Variable</td></tr>
+        <tr><td>Example</td><td>NaCl, MgO</td><td>H₂O, CO₂</td><td>Fe, Cu, Au</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- REACTIONS -->
+  <div class="section" id="reactions">
+    <h2 class="section-title c-pink">🔥 Chemical Reactions</h2>
+    <p class="section-subtitle">When substances transform into something new — that's chemistry in action!</p>
+
+    <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(255,107,157,0.1),rgba(255,217,61,0.1));">
+      <h3>What is a Chemical Reaction?</h3>
+      <p style="color:var(--muted);line-height:1.7;">A chemical reaction occurs when bonds between atoms are broken and new bonds form, creating new substances called <strong style="color:var(--text)">products</strong>. The starting materials are called <strong style="color:var(--text)">reactants</strong>.</p>
+      <div class="formula-box" style="margin-top:16px;">
+        <span class="label">General Form</span>
+        Reactants → Products
+      </div>
+    </div>
+
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:16px;">5 Types of Chemical Reactions</h3>
+
+    <div class="grid-2">
+      <div class="card pink">
+        <span class="badge badge-pink">Type 1</span>
+        <h3 class="c-pink">➕ Synthesis</h3>
+        <p style="color:var(--muted);margin-bottom:12px;">Two or more substances combine to form ONE new product.</p>
+        <div class="reaction-demo" style="padding:16px;">
+          <div class="reactant">A</div>
+          <span class="plus">+</span>
+          <div class="reactant">B</div>
+          <span class="arrow">→</span>
+          <div class="product">AB</div>
+        </div>
+        <p style="color:var(--muted);font-size:0.9rem;">Example: 2H₂ + O₂ → 2H₂O (Water forming!)</p>
+      </div>
+
+      <div class="card blue">
+        <span class="badge badge-blue">Type 2</span>
+        <h3 class="c-blue">💥 Decomposition</h3>
+        <p style="color:var(--muted);margin-bottom:12px;">One compound breaks down into two or more simpler substances.</p>
+        <div class="reaction-demo" style="padding:16px;">
+          <div class="reactant">AB</div>
+          <span class="arrow">→</span>
+          <div class="product">A</div>
+          <span class="plus">+</span>
+          <div class="product">B</div>
+        </div>
+        <p style="color:var(--muted);font-size:0.9rem;">Example: 2H₂O → 2H₂ + O₂ (Electrolysis!)</p>
+      </div>
+
+      <div class="card yellow">
+        <span class="badge badge-yellow">Type 3</span>
+        <h3 class="c-yellow">🔄 Single Replacement</h3>
+        <p style="color:var(--muted);margin-bottom:12px;">One element replaces another in a compound.</p>
+        <div class="reaction-demo" style="padding:16px;">
+          <div class="reactant">A+BC</div>
+          <span class="arrow">→</span>
+          <div class="product">AC+B</div>
+        </div>
+        <p style="color:var(--muted);font-size:0.9rem;">Example: Zn + 2HCl → ZnCl₂ + H₂ (Zinc replacing hydrogen)</p>
+      </div>
+
+      <div class="card green">
+        <span class="badge badge-green">Type 4</span>
+        <h3 class="c-green">🔁 Double Replacement</h3>
+        <p style="color:var(--muted);margin-bottom:12px;">Two compounds exchange ions to form two new compounds.</p>
+        <div class="reaction-demo" style="padding:16px;">
+          <div class="reactant">AB+CD</div>
+          <span class="arrow">→</span>
+          <div class="product">AD+CB</div>
+        </div>
+        <p style="color:var(--muted);font-size:0.9rem;">Example: NaCl + AgNO₃ → AgCl + NaNO₃</p>
+      </div>
+
+      <div class="card pink" style="grid-column: 1/-1;">
+        <span class="badge badge-pink">Type 5</span>
+        <h3 class="c-pink">🔥 Combustion</h3>
+        <p style="color:var(--muted);margin-bottom:12px;">A substance reacts with oxygen, producing heat and light (burning!). Complete combustion produces CO₂ and H₂O.</p>
+        <div class="formula-box">CH₄ + 2O₂ → CO₂ + 2H₂O + Energy (burning methane gas!)</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3 class="c-blue">⚖️ Balancing Chemical Equations</h3>
+      <p style="color:var(--muted);margin-bottom:16px;line-height:1.7;">The <strong style="color:var(--text)">Law of Conservation of Mass</strong> says atoms cannot be created or destroyed. So both sides of an equation must have the same number of each type of atom!</p>
+      <div style="background:var(--surface);border-radius:16px;padding:24px;">
+        <div style="color:var(--accent3);font-weight:800;margin-bottom:12px;">Steps to Balance:</div>
+        <ul class="styled">
+          <li>Write the unbalanced equation</li>
+          <li>Count atoms of each element on both sides</li>
+          <li>Add coefficients (big numbers in front) to balance — never change subscripts!</li>
+          <li>Check: same number of each atom on both sides ✓</li>
+        </ul>
+        <div class="formula-box" style="margin-top:16px;">
+          <span class="label">Unbalanced:</span>
+          H₂ + O₂ → H₂O
+        </div>
+        <div class="formula-box">
+          <span class="label">Balanced:</span>
+          2H₂ + O₂ → 2H₂O ✓
+        </div>
+        <p style="color:var(--accent4);font-size:0.9rem;margin-top:8px;">Left: 4H, 2O → Right: 4H, 2O ✓ Balanced!</p>
+      </div>
+    </div>
+
+    <div class="card yellow" style="margin-top:20px;">
+      <h3 class="c-yellow">🔍 Signs of a Chemical Reaction</h3>
+      <div class="grid-3">
+        <div style="text-align:center;background:var(--surface);border-radius:12px;padding:16px;">
+          <div style="font-size:2rem;">🌈</div>
+          <div style="font-weight:800;color:var(--text);margin:8px 0;">Color Change</div>
+          <div style="color:var(--muted);font-size:0.85rem;">New substance has different color</div>
+        </div>
+        <div style="text-align:center;background:var(--surface);border-radius:12px;padding:16px;">
+          <div style="font-size:2rem;">💨</div>
+          <div style="font-weight:800;color:var(--text);margin:8px 0;">Gas Produced</div>
+          <div style="color:var(--muted);font-size:0.85rem;">Bubbles or fizzing appear</div>
+        </div>
+        <div style="text-align:center;background:var(--surface);border-radius:12px;padding:16px;">
+          <div style="font-size:2rem;">🌡️</div>
+          <div style="font-weight:800;color:var(--text);margin:8px 0;">Temperature Change</div>
+          <div style="color:var(--muted);font-size:0.85rem;">Gets hot (exo) or cold (endo)</div>
+        </div>
+        <div style="text-align:center;background:var(--surface);border-radius:12px;padding:16px;">
+          <div style="font-size:2rem;">☁️</div>
+          <div style="font-weight:800;color:var(--text);margin:8px 0;">Precipitate</div>
+          <div style="color:var(--muted);font-size:0.85rem;">Solid forms from solution</div>
+        </div>
+        <div style="text-align:center;background:var(--surface);border-radius:12px;padding:16px;">
+          <div style="font-size:2rem;">💡</div>
+          <div style="font-weight:800;color:var(--text);margin:8px 0;">Light Emitted</div>
+          <div style="color:var(--muted);font-size:0.85rem;">Like burning or glow sticks</div>
+        </div>
+        <div style="text-align:center;background:var(--surface);border-radius:12px;padding:16px;">
+          <div style="font-size:2rem;">👃</div>
+          <div style="font-weight:800;color:var(--text);margin:8px 0;">Odor Change</div>
+          <div style="color:var(--muted);font-size:0.85rem;">New smell is produced</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STOICHIOMETRY -->
+  <div class="section" id="stoich">
+    <h2 class="section-title c-green">⚖️ Stoichiometry</h2>
+    <p class="section-subtitle">Using balanced equations to calculate how much stuff you'll make or need!</p>
+
+    <div class="card green" style="margin-bottom:20px;">
+      <h3 class="c-green">🧮 What is the Mole?</h3>
+      <p style="color:var(--muted);line-height:1.7;margin-bottom:16px;">A <strong style="color:var(--text)">mole</strong> is just a counting unit like a "dozen" — but instead of 12, it's a gigantic number:</p>
+      <div class="formula-box" style="text-align:center;font-size:1.5rem;">
+        1 mol = 6.022 × 10²³ particles
+        <br><span style="font-size:0.8rem;color:var(--muted);">(Avogadro's Number)</span>
+      </div>
+      <p style="color:var(--muted);margin-top:12px;line-height:1.7;">This is how chemists count atoms — they're too tiny to count individually, so we group them into moles. 1 mole of water = 6.022 × 10²³ water molecules!</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3 class="c-yellow">📏 Molar Mass</h3>
+      <p style="color:var(--muted);line-height:1.7;margin-bottom:16px;">The <strong style="color:var(--text)">molar mass</strong> is the mass of 1 mole of a substance, measured in g/mol. You find it from the periodic table!</p>
+      <div class="grid-2">
+        <div>
+          <div class="formula-box">
+            <span class="label">Example: Water (H₂O)</span>
+            H: 2 × 1 g/mol = 2 g/mol<br>
+            O: 1 × 16 g/mol = 16 g/mol<br>
+            Total = 18 g/mol
+          </div>
+        </div>
+        <div>
+          <div class="formula-box">
+            <span class="label">Key Formula</span>
+            n = m / M<br><br>
+            n = moles<br>
+            m = mass (grams)<br>
+            M = molar mass (g/mol)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card blue" style="margin-bottom:20px;">
+      <h3 class="c-blue">📊 The Mole Map</h3>
+      <p style="color:var(--muted);margin-bottom:20px;">All stoichiometry calculations go through MOLES as the center!</p>
+      <div style="background:var(--surface);border-radius:16px;padding:24px;">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;font-family:'Fredoka One',cursive;font-size:1rem;">
+          <div style="background:rgba(255,107,157,0.2);border:2px solid var(--accent1);border-radius:12px;padding:12px 20px;text-align:center;">
+            <div style="color:var(--accent1);">Mass (g)</div>
+          </div>
+          <div style="color:var(--muted);font-size:0.8rem;text-align:center;">÷ Molar Mass<br>↔<br>× Molar Mass</div>
+          <div style="background:rgba(0,212,255,0.2);border:3px solid var(--accent2);border-radius:12px;padding:16px 28px;text-align:center;">
+            <div style="color:var(--accent2);font-size:1.3rem;">MOLES</div>
+          </div>
+          <div style="color:var(--muted);font-size:0.8rem;text-align:center;">× 6.022×10²³<br>↔<br>÷ 6.022×10²³</div>
+          <div style="background:rgba(255,217,61,0.2);border:2px solid var(--accent3);border-radius:12px;padding:12px 20px;text-align:center;">
+            <div style="color:var(--accent3);">Particles</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);">
+          <div style="color:var(--muted);font-size:0.85rem;">For gases at STP: 1 mol = 22.4 L</div>
+          <div style="background:rgba(107,255,184,0.2);border:2px solid var(--accent4);border-radius:12px;padding:12px 20px;display:inline-block;margin-top:10px;">
+            <div style="color:var(--accent4);">Volume (L) at STP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3 class="c-pink">📝 Mole-to-Mole Ratios</h3>
+      <p style="color:var(--muted);line-height:1.7;margin-bottom:16px;">Coefficients in balanced equations tell you the <strong style="color:var(--text)">mole ratio</strong> between substances!</p>
+      <div class="formula-box">2H₂ + O₂ → 2H₂O</div>
+      <ul class="styled" style="margin-top:12px;">
+        <li>2 moles H₂ reacts with 1 mole O₂ to produce 2 moles H₂O</li>
+        <li>If you have 4 moles H₂, you need 2 moles O₂ and get 4 moles H₂O</li>
+        <li>The ratio H₂:O₂:H₂O = 2:1:2</li>
+      </ul>
+    </div>
+
+    <div class="tip-box">
+      <strong>💡 The Stoichiometry Roadmap:</strong>
+      <p>Given grams → divide by molar mass → get moles → use mole ratio → get moles of product → multiply by molar mass → get grams of product. ALWAYS go through moles!</p>
+    </div>
+  </div>
+
+  <!-- ACIDS & BASES -->
+  <div class="section" id="acids">
+    <h2 class="section-title c-blue">🧴 Acids & Bases</h2>
+    <p class="section-subtitle">From lemon juice to bleach — chemistry explains them all!</p>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card pink">
+        <span class="badge badge-pink">Acids</span>
+        <h3 class="c-pink">🍋 What Are Acids?</h3>
+        <p style="color:var(--muted);line-height:1.7;">Acids are substances that donate H⁺ ions (protons) in water. They have a sour taste and can corrode metals.</p>
+        <ul class="styled" style="margin-top:12px;">
+          <li>pH less than 7</li>
+          <li>Taste sour (think lemon!)</li>
+          <li>Turn blue litmus paper RED</li>
+          <li>Conduct electricity</li>
+        </ul>
+        <div style="background:var(--surface);border-radius:12px;padding:14px;margin-top:12px;">
+          <div style="color:var(--accent1);font-weight:800;margin-bottom:8px;">Examples:</div>
+          <div style="color:var(--muted);font-size:0.9rem;">HCl (stomach acid), H₂SO₄ (battery acid), HNO₃ (nitric acid), CH₃COOH (vinegar)</div>
+        </div>
+      </div>
+
+      <div class="card blue">
+        <span class="badge badge-blue">Bases</span>
+        <h3 class="c-blue">🧼 What Are Bases?</h3>
+        <p style="color:var(--muted);line-height:1.7;">Bases accept H⁺ ions or donate OH⁻ ions. They feel slippery and taste bitter.</p>
+        <ul class="styled" style="margin-top:12px;">
+          <li>pH greater than 7</li>
+          <li>Taste bitter, feel slippery</li>
+          <li>Turn red litmus paper BLUE</li>
+          <li>Conduct electricity</li>
+        </ul>
+        <div style="background:var(--surface);border-radius:12px;padding:14px;margin-top:12px;">
+          <div style="color:var(--accent2);font-weight:800;margin-bottom:8px;">Examples:</div>
+          <div style="color:var(--muted);font-size:0.9rem;">NaOH (bleach), NH₃ (ammonia), Mg(OH)₂ (antacid), KOH (potassium hydroxide)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3 class="c-yellow">🌈 The pH Scale</h3>
+      <p style="color:var(--muted);margin-bottom:20px;">pH measures how acidic or basic a solution is. It runs from 0 (most acidic) to 14 (most basic). pH 7 is neutral (pure water).</p>
+      <div style="background:var(--surface);border-radius:16px;padding:20px;overflow-x:auto;">
+        <div style="display:flex;min-width:600px;height:50px;border-radius:10px;overflow:hidden;">
+          <div style="flex:3;background:linear-gradient(90deg,#ff0000,#ff6600);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:0.9rem;">ACIDS (0–6)</div>
+          <div style="flex:1;background:#00aa44;display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:0.9rem;">7 ✓</div>
+          <div style="flex:3;background:linear-gradient(90deg,#0066ff,#6600ff);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:0.9rem;">BASES (8–14)</div>
+        </div>
+        <div style="display:flex;min-width:600px;margin-top:12px;gap:4px;flex-wrap:wrap;">
+          <div style="text-align:center;flex:1;min-width:60px;"><div style="color:var(--accent1);font-weight:800;font-size:0.8rem;">0–1</div><div style="color:var(--muted);font-size:0.7rem;">Battery acid, HCl</div></div>
+          <div style="text-align:center;flex:1;min-width:60px;"><div style="color:var(--accent1);font-weight:800;font-size:0.8rem;">2–3</div><div style="color:var(--muted);font-size:0.7rem;">Vinegar, Lemon</div></div>
+          <div style="text-align:center;flex:1;min-width:60px;"><div style="color:var(--accent3);font-weight:800;font-size:0.8rem;">4–5</div><div style="color:var(--muted);font-size:0.7rem;">Coffee, Rain</div></div>
+          <div style="text-align:center;flex:1;min-width:60px;"><div style="color:var(--accent3);font-weight:800;font-size:0.8rem;">6</div><div style="color:var(--muted);font-size:0.7rem;">Milk, Urine</div></div>
+          <div style="text-align:center;flex:1;min-width:60px;"><div style="color:var(--accent4);font-weight:800;font-size:0.8rem;">7</div><div style="color:var(--muted);font-size:0.7rem;">Pure Water</div></div>
+          <div style="text-align:center;flex:1;min-width:60px;"><div style="color:var(--accent2);font-weight:800;font-size:0.8rem;">8–9</div><div style="color:var(--muted);font-size:0.7rem;">Baking soda, Seawater</div></div>
+          <div style="text-align:center;flex:1;min-width:60px;"><div style="color:var(--accent2);font-weight:800;font-size:0.8rem;">10–11</div><div style="color:var(--muted);font-size:0.7rem;">Soap, Milk of Magnesia</div></div>
+          <div style="text-align:center;flex:1;min-width:60px;"><div style="color:var(--accent2);font-weight:800;font-size:0.8rem;">12–14</div><div style="color:var(--muted);font-size:0.7rem;">Bleach, Drain Cleaner</div></div>
+        </div>
+      </div>
+      <div class="tip-box" style="margin-top:16px;">
+        <strong>⚡ Key Fact:</strong>
+        <p>Each step on the pH scale is 10 times more acidic or basic than the next! pH 4 is 10× more acidic than pH 5, and 100× more acidic than pH 6.</p>
+      </div>
+    </div>
+
+    <div class="card green" style="margin-bottom:20px;">
+      <h3 class="c-green">💥 Neutralization Reactions</h3>
+      <p style="color:var(--muted);margin-bottom:16px;line-height:1.7;">When an acid and a base react together, they <strong style="color:var(--text)">neutralize each other</strong> to produce water and a salt. The H⁺ from the acid combines with OH⁻ from the base!</p>
+      <div class="formula-box">
+        <span class="label">General neutralization:</span>
+        Acid + Base → Salt + Water
+      </div>
+      <div class="formula-box">
+        <span class="label">Example:</span>
+        HCl + NaOH → NaCl + H₂O
+        <br><span style="color:var(--muted);font-size:0.8rem;">Hydrochloric acid + Sodium hydroxide → Table salt + Water</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="c-pink">Strong vs Weak Acids/Bases</h3>
+      <table>
+        <tr><th>Type</th><th>Definition</th><th>Example</th></tr>
+        <tr><td style="color:var(--accent1);">Strong Acid</td><td>Completely dissociates in water (100%)</td><td>HCl, HNO₃, H₂SO₄</td></tr>
+        <tr><td style="color:var(--accent3);">Weak Acid</td><td>Only partly dissociates (small %)</td><td>CH₃COOH (vinegar)</td></tr>
+        <tr><td style="color:var(--accent2);">Strong Base</td><td>Completely dissociates in water</td><td>NaOH, KOH</td></tr>
+        <tr><td style="color:var(--accent4);">Weak Base</td><td>Only partly dissociates</td><td>NH₃ (ammonia)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- STATES OF MATTER -->
+  <div class="section" id="states">
+    <h2 class="section-title c-green">💧 States of Matter</h2>
+    <p class="section-subtitle">Solid, liquid, gas — and the changes between them!</p>
+
+    <div class="grid-3" style="margin-bottom:24px;">
+      <div class="card pink" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:12px;">🧊</div>
+        <h3 class="c-pink">Solid</h3>
+        <ul class="styled" style="text-align:left;margin-top:12px;">
+          <li>Fixed shape and volume</li>
+          <li>Particles very close together</li>
+          <li>Particles vibrate in place</li>
+          <li>Strong intermolecular forces</li>
+        </ul>
+      </div>
+      <div class="card blue" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:12px;">💧</div>
+        <h3 class="c-blue">Liquid</h3>
+        <ul class="styled" style="text-align:left;margin-top:12px;">
+          <li>Fixed volume, no fixed shape</li>
+          <li>Particles close but can move</li>
+          <li>Flows to fill container</li>
+          <li>Moderate intermolecular forces</li>
+        </ul>
+      </div>
+      <div class="card yellow" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:12px;">💨</div>
+        <h3 class="c-yellow">Gas</h3>
+        <ul class="styled" style="text-align:left;margin-top:12px;">
+          <li>No fixed shape or volume</li>
+          <li>Particles far apart, fast-moving</li>
+          <li>Fills entire container</li>
+          <li>Very weak intermolecular forces</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <h3 class="c-blue">🔄 Phase Changes</h3>
+      <p style="color:var(--muted);margin-bottom:20px;">Substances change between states by adding or removing energy (heat). Here's the full map:</p>
+      <div style="background:var(--surface);border-radius:16px;padding:24px;font-family:'Fredoka One',cursive;">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;">
+          <div style="background:rgba(0,212,255,0.2);border:2px solid var(--accent2);border-radius:12px;padding:16px 24px;text-align:center;">
+            <div style="font-size:1.5rem;">🧊</div>
+            <div style="color:var(--accent2);">SOLID</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="color:var(--accent1);font-size:0.75rem;">MELTING →</div>
+            <div style="color:var(--text);font-size:1.2rem;">⇔</div>
+            <div style="color:var(--accent2);font-size:0.75rem;">← FREEZING</div>
+          </div>
+          <div style="background:rgba(107,255,184,0.2);border:2px solid var(--accent4);border-radius:12px;padding:16px 24px;text-align:center;">
+            <div style="font-size:1.5rem;">💧</div>
+            <div style="color:var(--accent4);">LIQUID</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="color:var(--accent1);font-size:0.75rem;">EVAPORATION →</div>
+            <div style="color:var(--text);font-size:1.2rem;">⇔</div>
+            <div style="color:var(--accent2);font-size:0.75rem;">← CONDENSATION</div>
+          </div>
+          <div style="background:rgba(255,217,61,0.2);border:2px solid var(--accent3);border-radius:12px;padding:16px 24px;text-align:center;">
+            <div style="font-size:1.5rem;">💨</div>
+            <div style="color:var(--accent3);">GAS</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);">
+          <div style="color:var(--muted);font-size:0.85rem;font-family:'Nunito',sans-serif;">
+            SUBLIMATION: Solid → Gas directly (dry ice!) ↔ DEPOSITION: Gas → Solid directly (frost!)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card green" style="margin-bottom:20px;">
+      <h3 class="c-green">🌡️ Kinetic Molecular Theory (KMT)</h3>
+      <p style="color:var(--muted);margin-bottom:12px;line-height:1.7;">KMT explains the behavior of gases:</p>
+      <ul class="styled">
+        <li>Gas particles are in constant, random motion</li>
+        <li>Particles don't attract or repel each other (ideal gas)</li>
+        <li>Collisions between particles are perfectly elastic (no energy lost)</li>
+        <li>The average kinetic energy is directly proportional to temperature</li>
+        <li>Higher temperature = faster moving particles</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3 class="c-yellow">📐 Gas Laws</h3>
+      <div class="grid-2">
+        <div>
+          <div class="formula-box">
+            <span class="label">Boyle's Law (P & V at constant T)</span>
+            P₁V₁ = P₂V₂
+          </div>
+          <p style="color:var(--muted);font-size:0.9rem;padding:8px;">Pressure and volume are inversely related. Squeeze a gas (↓V) → pressure goes up (↑P)!</p>
+        </div>
+        <div>
+          <div class="formula-box">
+            <span class="label">Charles's Law (V & T at constant P)</span>
+            V₁/T₁ = V₂/T₂
+          </div>
+          <p style="color:var(--muted);font-size:0.9rem;padding:8px;">Volume and temperature are directly related. Heat a gas (↑T) → it expands (↑V)!</p>
+        </div>
+        <div>
+          <div class="formula-box">
+            <span class="label">Gay-Lussac's Law (P & T at constant V)</span>
+            P₁/T₁ = P₂/T₂
+          </div>
+          <p style="color:var(--muted);font-size:0.9rem;padding:8px;">Pressure and temperature are directly related. Why car tyres can burst in heat!</p>
+        </div>
+        <div>
+          <div class="formula-box">
+            <span class="label">Ideal Gas Law</span>
+            PV = nRT
+          </div>
+          <p style="color:var(--muted);font-size:0.9rem;padding:8px;">Combines all gas laws. R = 8.314 J/(mol·K). T must be in Kelvin!</p>
+        </div>
+      </div>
+      <div class="tip-box">
+        <strong>🌡️ Remember:</strong>
+        <p>Always convert temperature to Kelvin for gas laws! K = °C + 273. Never use Celsius in gas law calculations!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section" id="quiz">
+    <h2 class="section-title c-yellow">🎯 Quiz Time, Brianna!</h2>
+    <p class="section-subtitle">Test your chemistry knowledge! Get points for every correct answer.</p>
+
+    <div class="score-bar">
+      <div>Score:</div>
+      <div class="score-num" id="scoreDisplay">0</div>
+      <div style="color:var(--muted);">/</div>
+      <div class="score-num" id="totalDisplay">0</div>
+      <div style="color:var(--muted);margin-left:auto;">Question <span id="qNum">1</span> of 10</div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:10%;"></div>
+    </div>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-question" id="questionText">Loading question...</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+  </div>
+
+
+  <!-- ====== CALCULATOR ====== -->
+  <div class="section" id="calculator">
+    <h2 class="section-title c-blue">🧮 Formula Calculator</h2>
+    <p class="section-subtitle">Solve chemistry problems step-by-step — just enter the numbers!</p>
+
+    <div class="calc-tab-btns">
+      <button class="calc-tab-btn active" onclick="switchCalc('moles',this)">⚖️ Mole Calculator</button>
+      <button class="calc-tab-btn" onclick="switchCalc('ph',this)">🧪 pH Calculator</button>
+      <button class="calc-tab-btn" onclick="switchCalc('gas',this)">💨 Gas Laws</button>
+    </div>
+
+    <!-- MOLES -->
+    <div class="calc-panel active" id="calc-moles">
+      <div class="card blue">
+        <h3 class="c-blue" style="margin-bottom:20px;">⚖️ Mole Calculator</h3>
+        <div class="calc-input-group">
+          <label>What do you want to calculate?</label>
+          <select id="calcMode" onchange="updateCalcLabels()">
+            <option value="mass_to_moles">Mass → Moles (n = m ÷ M)</option>
+            <option value="moles_to_mass">Moles → Mass (m = n × M)</option>
+            <option value="moles_to_particles">Moles → Particles (N = n × 6.022×10²³)</option>
+            <option value="particles_to_moles">Particles → Moles (n = N ÷ 6.022×10²³)</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="calc-input-group">
+            <label id="labelA">Mass (g)</label>
+            <input type="number" id="calcA" placeholder="Enter value..." step="any">
+          </div>
+          <div class="calc-input-group">
+            <label id="labelB">Molar Mass (g/mol)</label>
+            <input type="number" id="calcB" placeholder="Enter value..." step="any">
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcMoles()">Calculate ✨</button>
+        <div class="calc-result" id="calcResult">Your answer will appear here...</div>
+        <div class="tip-box" style="margin-top:16px;"><strong>💡 Tip:</strong><p>Find molar mass by adding up atomic masses from the periodic table. For H₂O: (2×1) + 16 = 18 g/mol</p></div>
+      </div>
+    </div>
+
+    <!-- PH -->
+    <div class="calc-panel" id="calc-ph">
+      <div class="card pink">
+        <h3 class="c-pink" style="margin-bottom:20px;">🧪 pH Calculator</h3>
+        <div class="calc-input-group">
+          <label>Enter [H⁺] concentration (mol/L)</label>
+          <input type="number" id="phInput" placeholder="e.g. 0.001 for pH 3" step="any">
+        </div>
+        <button class="calc-btn" onclick="calcPH()">Calculate pH ✨</button>
+        <div class="calc-result" id="phResult">Your pH will appear here...</div>
+        <div style="margin-top:20px;">
+          <h4 style="color:var(--accent3);margin-bottom:12px;font-size:1rem;">📋 Quick Reference</h4>
+          <table>
+            <tr><th>[H⁺]</th><th>pH</th><th>Example</th></tr>
+            <tr><td>1 × 10⁻¹</td><td style="color:var(--accent1);">1</td><td>Stomach acid</td></tr>
+            <tr><td>1 × 10⁻³</td><td style="color:var(--accent1);">3</td><td>Vinegar / lemon</td></tr>
+            <tr><td>1 × 10⁻⁷</td><td style="color:var(--accent4);">7</td><td>Pure water</td></tr>
+            <tr><td>1 × 10⁻¹¹</td><td style="color:var(--accent2);">11</td><td>Soap</td></tr>
+            <tr><td>1 × 10⁻¹⁴</td><td style="color:var(--accent2);">14</td><td>Drain cleaner</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAS -->
+    <div class="calc-panel" id="calc-gas">
+      <div class="card yellow">
+        <h3 class="c-yellow" style="margin-bottom:20px;">💨 Gas Law Calculator</h3>
+        <div class="calc-input-group">
+          <label>Which gas law?</label>
+          <select id="gasLaw">
+            <option value="boyle">Boyle's Law — P₁V₁ = P₂V₂</option>
+            <option value="charles">Charles's Law — V₁/T₁ = V₂/T₂</option>
+            <option value="gayLussac">Gay-Lussac's Law — P₁/T₁ = P₂/T₂</option>
+          </select>
+        </div>
+        <div class="grid-3">
+          <div class="calc-input-group"><label>P₁ (atm)</label><input type="number" id="gP1" placeholder="Pressure 1" step="any"></div>
+          <div class="calc-input-group"><label>V₁ (L)</label><input type="number" id="gV1" placeholder="Volume 1" step="any"></div>
+          <div class="calc-input-group"><label>T₁ (K)</label><input type="number" id="gT1" placeholder="Temp 1 in Kelvin" step="any"></div>
+          <div class="calc-input-group"><label>P₂ (atm)</label><input type="number" id="gP2" placeholder="Pressure 2" step="any"></div>
+          <div class="calc-input-group"><label>V₂ (L)</label><input type="number" id="gV2" placeholder="Volume 2" step="any"></div>
+          <div class="calc-input-group"><label>T₂ (K)</label><input type="number" id="gT2" placeholder="Temp 2 in Kelvin" step="any"></div>
+        </div>
+        <button class="calc-btn" onclick="calcGas()">Solve ✨</button>
+        <div class="calc-result" id="gasResult">Leave the unknown field empty and fill the rest!</div>
+        <div class="tip-box" style="margin-top:16px;"><strong>🌡️ Remember:</strong><p>Always convert °C to Kelvin first! K = °C + 273. So 25°C = 298 K</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== FLASHCARDS ====== -->
+  <div class="section" id="flashcards">
+    <h2 class="section-title c-yellow">🃏 Flashcard Game</h2>
+    <p class="section-subtitle">Click a card to flip it! Great for memorizing key concepts.</p>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;">Card <span id="fcCounter">1 / 20</span></div>
+      <button class="fc-btn shuffle" onclick="shuffleCards()">🔀 Shuffle</button>
+    </div>
+
+    <div class="fc-scene">
+      <div class="fc-card" id="fcCard" onclick="flipCard()">
+        <div class="fc-face fc-front">
+          <div class="label">📖 Question — Click to flip!</div>
+          <div class="question" id="fcFront">Loading...</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="label">✅ Answer</div>
+          <div class="answer" id="fcBack">Answer here</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-controls" style="margin-top:20px;">
+      <button class="fc-btn prev" onclick="prevCard()">← Prev</button>
+      <button class="fc-btn flip" onclick="flipCard()">🔄 Flip Card</button>
+      <button class="fc-btn next" onclick="nextCard()">Next →</button>
+    </div>
+
+    <div class="card" style="margin-top:28px;">
+      <h3 class="c-blue" style="margin-bottom:16px;">📚 All Topics Covered</h3>
+      <div class="grid-3">
+        <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;"><div style="color:var(--accent1);font-weight:800;">Atomic Structure</div><div style="color:var(--muted);font-size:0.85rem;">3 cards</div></div>
+        <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;"><div style="color:var(--accent2);font-weight:800;">Bonding</div><div style="color:var(--muted);font-size:0.85rem;">4 cards</div></div>
+        <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;"><div style="color:var(--accent3);font-weight:800;">Stoichiometry</div><div style="color:var(--muted);font-size:0.85rem;">4 cards</div></div>
+        <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;"><div style="color:var(--accent4);font-weight:800;">Reactions</div><div style="color:var(--muted);font-size:0.85rem;">3 cards</div></div>
+        <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;"><div style="color:var(--accent1);font-weight:800;">Acids & Bases</div><div style="color:var(--muted);font-size:0.85rem;">3 cards</div></div>
+        <div style="background:var(--surface);border-radius:12px;padding:14px;text-align:center;"><div style="color:var(--accent2);font-weight:800;">States of Matter</div><div style="color:var(--muted);font-size:0.85rem;">3 cards</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== VIRTUAL EXPERIMENTS ====== -->
+  <div class="section" id="experiments">
+    <h2 class="section-title c-green">🔬 Virtual Experiments</h2>
+    <p class="section-subtitle">Watch chemistry reactions come to life — click to run an experiment!</p>
+
+    <button class="exp-btn" onclick="runExp('acid_base')"><span style="font-size:2rem;">🧴</span><div><div style="color:var(--accent1);font-size:1.1rem;">Acid-Base Neutralization</div><div style="color:var(--muted);font-size:0.85rem;">Watch HCl + NaOH react step by step</div></div></button>
+    <button class="exp-btn" onclick="runExp('electrolysis')"><span style="font-size:2rem;">⚡</span><div><div style="color:var(--accent2);font-size:1.1rem;">Electrolysis of Water</div><div style="color:var(--muted);font-size:0.85rem;">Split H₂O into hydrogen and oxygen gas</div></div></button>
+    <button class="exp-btn" onclick="runExp('combustion')"><span style="font-size:2rem;">🔥</span><div><div style="color:var(--accent3);font-size:1.1rem;">Combustion of Methane</div><div style="color:var(--muted);font-size:0.85rem;">CH₄ + O₂ → CO₂ + H₂O + Energy</div></div></button>
+    <button class="exp-btn" onclick="runExp('litmus')"><span style="font-size:2rem;">🌈</span><div><div style="color:var(--accent4);font-size:1.1rem;">Litmus Paper Test</div><div style="color:var(--muted);font-size:0.85rem;">Test different solutions with litmus paper</div></div></button>
+
+    <div class="exp-animation" id="expOutput"></div>
+  </div>
+
+  <!-- ====== VIDEOS ====== -->
+  <div class="section" id="videos">
+    <h2 class="section-title c-pink">📹 Video Resources & Study Links</h2>
+    <p class="section-subtitle">The best free chemistry videos and websites for Grade 10 — all in one place!</p>
+
+    <div class="tip-box" style="margin-bottom:24px;">
+      <strong>📌 How to use this page:</strong>
+      <p>Click any card to open the resource in a new tab. These are all free and perfect for Grade 10 chemistry!</p>
+    </div>
+
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:16px;color:var(--accent1);">🎬 YouTube Channels</h3>
+    <div class="grid-3" style="margin-bottom:28px;">
+      <a href="https://www.youtube.com/@crashcourse" target="_blank" class="video-card">
+        <div class="video-thumb">🎓</div>
+        <div class="video-info"><h4>Crash Course Chemistry</h4><p>Fun, fast-paced lessons covering all major topics. Perfect for review!</p><span class="video-tag">YouTube</span></div>
+      </a>
+      <a href="https://www.youtube.com/@TheOrganicChemistryTutor" target="_blank" class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,rgba(107,255,184,0.3),rgba(0,212,255,0.3));">🧮</div>
+        <div class="video-info"><h4>The Organic Chemistry Tutor</h4><p>Step-by-step worked examples. Great for stoichiometry and gas laws!</p><span class="video-tag">YouTube</span></div>
+      </a>
+      <a href="https://www.youtube.com/@ProfessorDaveExplains" target="_blank" class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,rgba(255,217,61,0.3),rgba(255,107,157,0.3));">👨‍🏫</div>
+        <div class="video-info"><h4>Professor Dave Explains</h4><p>Clear, simple explanations of bonding, reactions, and more.</p><span class="video-tag">YouTube</span></div>
+      </a>
+    </div>
+
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:16px;color:var(--accent2);">🌐 Websites & Tools</h3>
+    <div class="grid-3" style="margin-bottom:28px;">
+      <a href="https://www.khanacademy.org/science/chemistry" target="_blank" class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,rgba(0,212,255,0.3),rgba(107,255,184,0.3));">🎯</div>
+        <div class="video-info"><h4>Khan Academy Chemistry</h4><p>Free lessons + practice exercises for every Grade 10 topic. Track your progress!</p><span class="video-tag">Free Website</span></div>
+      </a>
+      <a href="https://ptable.com/" target="_blank" class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,rgba(255,107,157,0.3),rgba(255,217,61,0.3));">📊</div>
+        <div class="video-info"><h4>PTable — Interactive Periodic Table</h4><p>Click any element to see properties, uses, and more. Super detailed!</p><span class="video-tag">Interactive Tool</span></div>
+      </a>
+      <a href="https://phet.colorado.edu/en/simulations/filter?subjects=chemistry" target="_blank" class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,rgba(107,255,184,0.3),rgba(255,107,157,0.3));">🔬</div>
+        <div class="video-info"><h4>PhET Simulations</h4><p>Interactive chemistry simulations from University of Colorado. Free and amazing!</p><span class="video-tag">Simulations</span></div>
+      </a>
+    </div>
+
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:16px;color:var(--accent3);">📖 Study & Practice Sites</h3>
+    <div class="grid-3">
+      <a href="https://quizlet.com/subject/chemistry/" target="_blank" class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,rgba(255,217,61,0.3),rgba(0,212,255,0.3));">🃏</div>
+        <div class="video-info"><h4>Quizlet — Chemistry Flashcards</h4><p>Thousands of chemistry flashcard sets made by other students!</p><span class="video-tag">Flashcards</span></div>
+      </a>
+      <a href="https://www.chemguide.co.uk/" target="_blank" class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,rgba(107,255,184,0.3),rgba(255,217,61,0.3));">📚</div>
+        <div class="video-info"><h4>Chemguide</h4><p>Very detailed written explanations for every chemistry topic. Great for deep understanding.</p><span class="video-tag">Reference Site</span></div>
+      </a>
+      <a href="https://www.wolframalpha.com/" target="_blank" class="video-card">
+        <div class="video-thumb" style="background:linear-gradient(135deg,rgba(255,107,157,0.3),rgba(107,255,184,0.3));">🤖</div>
+        <div class="video-info"><h4>Wolfram Alpha</h4><p>Type any chemistry formula or element and get instant detailed info and calculations!</p><span class="video-tag">Calculator</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ====== CHEAT SHEET ====== -->
+  <div class="section" id="cheatsheet">
+    <h2 class="section-title c-yellow">📋 Ultimate Cheat Sheet</h2>
+    <p class="section-subtitle">Everything you need to know — one page summary for exams!</p>
+
+    <div class="card" style="margin-bottom:0;">
+
+      <div class="cs-section">
+        <h3 class="c-pink">⚛️ Atomic Structure</h3>
+        <div class="cs-grid">
+          <div class="cs-item"><div class="cs-label">Atomic Number</div><div class="cs-val">Z = # protons</div></div>
+          <div class="cs-item"><div class="cs-label">Mass Number</div><div class="cs-val">A = p⁺ + n⁰</div></div>
+          <div class="cs-item"><div class="cs-label">Neutrons</div><div class="cs-val">N = A − Z</div></div>
+          <div class="cs-item"><div class="cs-label">Shell 1 max e⁻</div><div class="cs-val">2</div></div>
+          <div class="cs-item"><div class="cs-label">Shell 2 max e⁻</div><div class="cs-val">8</div></div>
+          <div class="cs-item"><div class="cs-label">Shell 3 max e⁻</div><div class="cs-val">18</div></div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <h3 class="c-blue">⚖️ Stoichiometry</h3>
+        <div class="cs-grid">
+          <div class="cs-item"><div class="cs-label">Moles formula</div><div class="cs-val">n = m ÷ M</div></div>
+          <div class="cs-item"><div class="cs-label">Mass formula</div><div class="cs-val">m = n × M</div></div>
+          <div class="cs-item"><div class="cs-label">Avogadro's #</div><div class="cs-val">6.022 × 10²³</div></div>
+          <div class="cs-item"><div class="cs-label">Particles</div><div class="cs-val">N = n × Nₐ</div></div>
+          <div class="cs-item"><div class="cs-label">Gas at STP</div><div class="cs-val">1 mol = 22.4 L</div></div>
+          <div class="cs-item"><div class="cs-label">% yield</div><div class="cs-val">(actual÷theoretical)×100</div></div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <h3 class="c-green">💨 Gas Laws</h3>
+        <div class="cs-grid">
+          <div class="cs-item"><div class="cs-label">Boyle's Law</div><div class="cs-val">P₁V₁ = P₂V₂</div></div>
+          <div class="cs-item"><div class="cs-label">Charles's Law</div><div class="cs-val">V₁/T₁ = V₂/T₂</div></div>
+          <div class="cs-item"><div class="cs-label">Gay-Lussac's</div><div class="cs-val">P₁/T₁ = P₂/T₂</div></div>
+          <div class="cs-item"><div class="cs-label">Ideal Gas Law</div><div class="cs-val">PV = nRT</div></div>
+          <div class="cs-item"><div class="cs-label">R value</div><div class="cs-val">8.314 J/(mol·K)</div></div>
+          <div class="cs-item"><div class="cs-label">°C to Kelvin</div><div class="cs-val">K = °C + 273</div></div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <h3 class="c-pink">🧴 Acids & Bases</h3>
+        <div class="cs-grid">
+          <div class="cs-item"><div class="cs-label">pH formula</div><div class="cs-val">pH = −log[H⁺]</div></div>
+          <div class="cs-item"><div class="cs-label">Neutral pH</div><div class="cs-val">7</div></div>
+          <div class="cs-item"><div class="cs-label">Acid pH</div><div class="cs-val">&lt; 7</div></div>
+          <div class="cs-item"><div class="cs-label">Base pH</div><div class="cs-val">&gt; 7</div></div>
+          <div class="cs-item"><div class="cs-label">Neutralization</div><div class="cs-val">Acid+Base→Salt+H₂O</div></div>
+          <div class="cs-item"><div class="cs-label">Strong acids</div><div class="cs-val">HCl, HNO₃, H₂SO₄</div></div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <h3 class="c-yellow">🔥 Reaction Types</h3>
+        <div class="cs-grid">
+          <div class="cs-item"><div class="cs-label">Synthesis</div><div class="cs-val">A + B → AB</div></div>
+          <div class="cs-item"><div class="cs-label">Decomposition</div><div class="cs-val">AB → A + B</div></div>
+          <div class="cs-item"><div class="cs-label">Single Replacement</div><div class="cs-val">A + BC → AC + B</div></div>
+          <div class="cs-item"><div class="cs-label">Double Replacement</div><div class="cs-val">AB+CD → AD+CB</div></div>
+          <div class="cs-item"><div class="cs-label">Combustion</div><div class="cs-val">fuel + O₂ → CO₂+H₂O</div></div>
+          <div class="cs-item"><div class="cs-label">Conservation of Mass</div><div class="cs-val">reactants = products</div></div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <h3 class="c-blue">🔗 Bonding Summary</h3>
+        <div class="cs-grid">
+          <div class="cs-item"><div class="cs-label">Ionic</div><div class="cs-val">Metal + Nonmetal</div></div>
+          <div class="cs-item"><div class="cs-label">Covalent</div><div class="cs-val">Nonmetal + Nonmetal</div></div>
+          <div class="cs-item"><div class="cs-label">Metallic</div><div class="cs-val">Metal + Metal</div></div>
+          <div class="cs-item"><div class="cs-label">Octet rule</div><div class="cs-val">8 valence e⁻ = stable</div></div>
+          <div class="cs-item"><div class="cs-label">Electronegativity ↑</div><div class="cs-val">Left→Right, Top→Bottom</div></div>
+          <div class="cs-item"><div class="cs-label">Noble gases</div><div class="cs-val">Group 18, full shells</div></div>
+        </div>
+      </div>
+
+      <div class="cs-section" style="margin-bottom:0;">
+        <h3 style="color:var(--accent4);">🌡️ Common Constants</h3>
+        <div class="cs-grid">
+          <div class="cs-item"><div class="cs-label">Speed of light</div><div class="cs-val">3×10⁸ m/s</div></div>
+          <div class="cs-item"><div class="cs-label">Avogadro's #</div><div class="cs-val">6.022×10²³ /mol</div></div>
+          <div class="cs-item"><div class="cs-label">Gas constant R</div><div class="cs-val">8.314 J/(mol·K)</div></div>
+          <div class="cs-item"><div class="cs-label">STP temperature</div><div class="cs-val">273 K (0°C)</div></div>
+          <div class="cs-item"><div class="cs-label">STP pressure</div><div class="cs-val">1 atm = 101.325 kPa</div></div>
+          <div class="cs-item"><div class="cs-label">Molar vol. (STP)</div><div class="cs-val">22.4 L/mol</div></div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:20px;">
+      <button onclick="window.print()" style="background:linear-gradient(135deg,var(--accent1),var(--accent2));border:none;border-radius:50px;padding:14px 32px;color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;">🖨️ Print This Cheat Sheet</button>
+    </div>
+  </div>
+
+  <!-- ====== STUDY PLANNER ====== -->
+  <div class="section" id="planner">
+    <h2 class="section-title" style="color:var(--accent4);">📅 Study Planner & Progress Tracker</h2>
+    <p class="section-subtitle">Track what you've studied! Your progress is saved automatically.</p>
+
+    <div class="card" style="margin-bottom:24px;background:linear-gradient(135deg,rgba(107,255,184,0.1),rgba(0,212,255,0.1));">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:12px;">
+        <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;">🎯 Overall Progress</h3>
+        <span id="overallPct" style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--accent4);">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="overallBar" style="width:0%;background:var(--accent4);"></div></div>
+      <p id="overallMsg" style="color:var(--muted);margin-top:10px;font-weight:700;"></p>
+    </div>
+
+    <div id="plannerTopics"></div>
+
+    <div style="text-align:center;margin-top:20px;">
+      <button onclick="if(confirm('Reset all progress?')){plannerData={};savePlanner();renderPlanner();}" style="background:var(--card);border:2px solid rgba(255,107,157,0.4);border-radius:50px;padding:12px 24px;color:var(--accent1);font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;">🔄 Reset Progress</button>
+    </div>
+  </div>
+
+</main>
+
+<div id="tooltip" class="el-tooltip"></div>
+
+<script>
+function switchCalc(tab, btn) {
+  document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.calc-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('calc-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+function runExp(type) {
+  const output = document.getElementById('expOutput');
+  output.classList.add('active');
+  const exps = {
+    acid_base: {
+      title: '🧴 HCl + NaOH → NaCl + H₂O',
+      steps: [
+        {icon:'🔴', text:'Start: HCl solution is acidic — pH ≈ 1. Litmus paper turns red.', color:'var(--accent1)'},
+        {icon:'💧', text:'Adding NaOH dropwise... H⁺ ions are being neutralized by OH⁻ ions.', color:'var(--accent3)'},
+        {icon:'🟡', text:'Approaching equivalence point... pH is rising rapidly.', color:'var(--accent3)'},
+        {icon:'🟢', text:'Equivalence point reached! pH = 7. Solution is now neutral NaCl (salt water). Litmus paper is purple!', color:'var(--accent4)'},
+        {icon:'✅', text:'Reaction complete: HCl + NaOH → NaCl + H₂O. The acid and base cancelled each other out!', color:'var(--accent4)'},
+      ]
+    },
+    electrolysis: {
+      title: '⚡ 2H₂O → 2H₂ + O₂',
+      steps: [
+        {icon:'💧', text:'Start: Pure water in container with two electrodes (+ and −)', color:'var(--accent2)'},
+        {icon:'⚡', text:'Electric current applied! Electricity passes through the water.', color:'var(--accent3)'},
+        {icon:'💨', text:'Bubbles forming at NEGATIVE electrode (cathode) — that\'s H₂ gas!', color:'var(--accent2)'},
+        {icon:'💨', text:'Bubbles also forming at POSITIVE electrode (anode) — that\'s O₂ gas! Notice: HALF as many O₂ bubbles as H₂.', color:'var(--accent1)'},
+        {icon:'✅', text:'Complete! Ratio confirmed: 2H₂ : 1O₂ — matches the balanced equation 2H₂O → 2H₂ + O₂', color:'var(--accent4)'},
+      ]
+    },
+    combustion: {
+      title: '🔥 CH₄ + 2O₂ → CO₂ + 2H₂O + Energy',
+      steps: [
+        {icon:'⚗️', text:'Methane gas (CH₄) in the presence of oxygen (O₂) — needs ignition to start.', color:'var(--accent2)'},
+        {icon:'🔥', text:'IGNITION! The activation energy starts the reaction. Bonds in CH₄ and O₂ begin breaking.', color:'var(--accent1)'},
+        {icon:'💥', text:'Exothermic reaction in progress — massive energy released as heat and light!', color:'var(--accent3)'},
+        {icon:'💧', text:'Water vapour (H₂O) produced — you can see steam rising.', color:'var(--accent2)'},
+        {icon:'✅', text:'Complete! CO₂ and H₂O formed. This is why burning fossil fuels releases CO₂ into the atmosphere!', color:'var(--accent4)'},
+      ]
+    },
+    litmus: {
+      title: '🌈 Litmus Paper Tests',
+      steps: [
+        {icon:'🧪', text:'Testing LEMON JUICE — acidic. Litmus paper turns... RED! pH ≈ 2', color:'var(--accent1)'},
+        {icon:'🧪', text:'Testing PURE WATER — neutral. Litmus paper stays... PURPLE! pH = 7', color:'var(--muted)'},
+        {icon:'🧪', text:'Testing BAKING SODA SOLUTION — basic. Litmus paper turns... BLUE! pH ≈ 8', color:'var(--accent2)'},
+        {icon:'🧪', text:'Testing BLEACH — strongly basic. Litmus paper turns DARK BLUE and may discolour! pH ≈ 12', color:'var(--accent2)'},
+        {icon:'✅', text:'Rule: RED = Acid, PURPLE = Neutral, BLUE = Base. Memory trick: "Bases make litmus BLUE — just like Basic Blue!"', color:'var(--accent4)'},
+      ]
+    }
+  };
+  const exp = exps[type];
+  let html = `<h3 style="font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:20px;color:var(--accent3);">${exp.title}</h3>`;
+  exp.steps.forEach((s,i) => {
+    html += `<div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;opacity:0;animation:fadeIn 0.5s ease ${i*0.4}s forwards;">
+      <span style="font-size:1.5rem;min-width:30px;">${s.icon}</span>
+      <div style="background:rgba(255,255,255,0.04);border-left:3px solid ${s.color};border-radius:0 10px 10px 0;padding:12px 16px;color:var(--muted);line-height:1.6;font-size:0.95rem;"><strong style="color:${s.color}">Step ${i+1}:</strong> ${s.text}</div>
+    </div>`;
+  });
+  output.innerHTML = html;
+}
+
+setTimeout(() => { renderPlanner(); renderFlashcard(); }, 300);
+</script>
+
+<script>
+// NAVIGATION
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id === 'quiz') initQuiz();
+}
+
+// ELEMENTS DATA
+const elements = [
+  {num:1, sym:'H', name:'Hydrogen', mass:'1.008', cat:'nonmetal', color:'#ff6b9d', info:'Lightest element! Makes up 75% of the universe. Burns to form water.'},
+  {num:2, sym:'He', name:'Helium', mass:'4.003', cat:'noble', color:'#6bffb8', info:'Noble gas! Makes balloons float. Very unreactive — has a full outer shell.'},
+  {num:3, sym:'Li', name:'Lithium', mass:'6.941', cat:'alkali', color:'#ff6b9d', info:'Alkali metal. Used in batteries! Reacts violently with water.'},
+  {num:6, sym:'C', name:'Carbon', mass:'12.011', cat:'nonmetal', color:'#00d4ff', info:'The backbone of life! Found in all organic compounds. Diamonds are pure carbon!'},
+  {num:7, sym:'N', name:'Nitrogen', mass:'14.007', cat:'nonmetal', color:'#00d4ff', info:'78% of the air you breathe! Essential for proteins and DNA.'},
+  {num:8, sym:'O', name:'Oxygen', mass:'15.999', cat:'nonmetal', color:'#00d4ff', info:'21% of air. Essential for life and combustion. 2nd most abundant in Earth\'s crust.'},
+  {num:9, sym:'F', name:'Fluorine', mass:'18.998', cat:'halogen', color:'#ffd93d', info:'Most electronegative element! Very reactive. Found in toothpaste (fluoride).'},
+  {num:10, sym:'Ne', name:'Neon', mass:'20.180', cat:'noble', color:'#6bffb8', info:'Noble gas used in glowing neon signs! Very unreactive.'},
+  {num:11, sym:'Na', name:'Sodium', mass:'22.990', cat:'alkali', color:'#ff6b9d', info:'Alkali metal. Part of table salt (NaCl). Vital for nerve function in your body!'},
+  {num:12, sym:'Mg', name:'Magnesium', mass:'24.305', cat:'metal', color:'#b39ddb', info:'Burns with a bright white flame! Used in fireworks and found in chlorophyll.'},
+  {num:13, sym:'Al', name:'Aluminum', mass:'26.982', cat:'metal', color:'#b39ddb', info:'Most abundant metal in Earth\'s crust! Lightweight and used in cans and foil.'},
+  {num:17, sym:'Cl', name:'Chlorine', mass:'35.453', cat:'halogen', color:'#ffd93d', info:'Halogen used to disinfect swimming pools! Part of table salt (NaCl).'},
+  {num:18, sym:'Ar', name:'Argon', mass:'39.948', cat:'noble', color:'#6bffb8', info:'3rd most abundant gas in air! Used in light bulbs and welding.'},
+  {num:19, sym:'K', name:'Potassium', mass:'39.098', cat:'alkali', color:'#ff6b9d', info:'Alkali metal vital for your heart! Found in bananas. Reacts strongly with water.'},
+  {num:20, sym:'Ca', name:'Calcium', mass:'40.078', cat:'metal', color:'#b39ddb', info:'Essential for bones and teeth! Also important for muscle contractions.'},
+  {num:26, sym:'Fe', name:'Iron', mass:'55.845', cat:'metal', color:'#b39ddb', info:'Most common element on Earth (by mass)! Magnetic and vital for blood (hemoglobin).'},
+  {num:29, sym:'Cu', name:'Copper', mass:'63.546', cat:'metal', color:'#b39ddb', info:'Excellent electrical conductor! Used in wiring. Turns green over time (patina).'},
+  {num:47, sym:'Ag', name:'Silver', mass:'107.87', cat:'metal', color:'#b39ddb', info:'Best electrical conductor of all metals! Used in jewelry and photography.'},
+  {num:79, sym:'Au', name:'Gold', mass:'196.97', cat:'metal', color:'#ffd93d', info:'Very unreactive and corrosion-resistant. That\'s why it stays shiny for centuries!'},
+  {num:82, sym:'Pb', name:'Lead', mass:'207.2', cat:'metal', color:'#b39ddb', info:'Very dense metal. Once used in paint and pipes — now known to be toxic!'},
+];
+
+const elementGrid = document.getElementById('elementGrid');
+const tooltip = document.getElementById('tooltip');
+
+elements.forEach(el => {
+  const card = document.createElement('div');
+  card.className = 'element-card';
+  card.style.borderTop = `3px solid ${el.color}`;
+  card.innerHTML = `
+    <div class="num">${el.num}</div>
+    <div class="sym" style="color:${el.color}">${el.sym}</div>
+    <div class="name">${el.name}</div>
+    <div class="mass">${el.mass}</div>
+  `;
+  card.addEventListener('mouseenter', (e) => {
+    tooltip.innerHTML = `<h4>${el.name} (${el.sym})</h4>
+      <p><strong style="color:${el.color}">Atomic number:</strong> ${el.num}</p>
+      <p><strong style="color:${el.color}">Molar mass:</strong> ${el.mass} g/mol</p>
+      <p><strong style="color:${el.color}">Category:</strong> ${el.cat}</p>
+      <p>${el.info}</p>`;
+    tooltip.style.display = 'block';
+  });
+  card.addEventListener('mousemove', (e) => {
+    const x = e.clientX + 16;
+    const y = e.clientY - 80;
+    tooltip.style.left = Math.min(x, window.innerWidth - 280) + 'px';
+    tooltip.style.top = Math.max(10, y) + 'px';
+  });
+  card.addEventListener('mouseleave', () => {
+    tooltip.style.display = 'none';
+  });
+  elementGrid.appendChild(card);
+});
+
+// QUIZ
+const questions = [
+  {q:'What is the charge of a proton?', opts:['+1','0','-1','+2'], ans:0, feedback:'Protons have a positive (+1) charge and are found in the nucleus of an atom!'},
+  {q:'How many electrons can the first shell hold?', opts:['2','8','18','1'], ans:0, feedback:'The first electron shell (n=1) can hold a maximum of 2 electrons.'},
+  {q:'What type of bond forms between Na and Cl to make table salt?', opts:['Covalent','Metallic','Ionic','Hydrogen'], ans:2, feedback:'Sodium (a metal) gives an electron to Chlorine (a nonmetal), forming an ionic bond — Na⁺ and Cl⁻ attract each other!'},
+  {q:'What is Avogadro\'s number?', opts:['6.022 × 10²³','3.14 × 10³','9.81 × 10²','2.718 × 10⁵'], ans:0, feedback:'Avogadro\'s number (6.022 × 10²³) is the number of particles in 1 mole of any substance!'},
+  {q:'What pH value is considered neutral?', opts:['0','7','14','5'], ans:1, feedback:'pH 7 is neutral — like pure water! Below 7 is acidic, above 7 is basic.'},
+  {q:'In the reaction: 2H₂ + O₂ → 2H₂O, what type of reaction is this?', opts:['Decomposition','Combustion','Synthesis','Single replacement'], ans:2, feedback:'Two reactants (H₂ and O₂) combine to form ONE product (H₂O) — that\'s a synthesis reaction!'},
+  {q:'Which subatomic particle has almost no mass?', opts:['Proton','Neutron','Electron','Nucleus'], ans:2, feedback:'Electrons have negligible mass (about 1/1836 the mass of a proton). They\'re so light we usually ignore them in mass calculations!'},
+  {q:'What does the Law of Conservation of Mass state?', opts:['Mass is created in reactions','Atoms are destroyed in reactions','Mass cannot be created or destroyed','Energy equals mass times speed'], ans:2, feedback:'The Law of Conservation of Mass says the total mass of reactants equals the total mass of products — atoms are just rearranged, never created or destroyed!'},
+  {q:'Which gas law says P₁V₁ = P₂V₂?', opts:['Charles\'s Law','Gay-Lussac\'s Law','Boyle\'s Law','Ideal Gas Law'], ans:2, feedback:'Boyle\'s Law describes the inverse relationship between pressure and volume at constant temperature!'},
+  {q:'Elements in the same GROUP of the periodic table have similar properties because they have the same number of...', opts:['Protons','Neutrons','Valence electrons','Mass numbers'], ans:2, feedback:'Elements in the same group have the same number of valence electrons (outer shell electrons), which determines their chemical behavior!'},
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function initQuiz() {
+  currentQ = 0;
+  score = 0;
+  answered = false;
+  updateScoreDisplay();
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('progressFill').style.width = ((currentQ + 1) / questions.length * 100) + '%';
+
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-btn';
+    btn.textContent = opt;
+    btn.onclick = () => checkAnswer(i, btn);
+    opts.appendChild(btn);
+  });
+
+  document.getElementById('quizFeedback').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+  answered = false;
+}
+
+function checkAnswer(idx, btn) {
+  if(answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const allBtns = document.querySelectorAll('.quiz-btn');
+
+  if(idx === q.ans) {
+    btn.classList.add('correct');
+    score++;
+    document.getElementById('quizFeedback').innerHTML = '✅ <strong>Correct!</strong> ' + q.feedback;
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.ans].classList.add('correct');
+    document.getElementById('quizFeedback').innerHTML = '❌ <strong>Not quite!</strong> ' + q.feedback;
+  }
+
+  document.getElementById('quizFeedback').style.display = 'block';
+  document.getElementById('nextBtn').style.display = currentQ < questions.length - 1 ? 'block' : 'none';
+  updateScoreDisplay();
+
+  if(currentQ === questions.length - 1) {
+    setTimeout(() => showFinalScore(), 500);
+  }
+}
+
+function nextQuestion() {
+  currentQ++;
+  loadQuestion();
+}
+
+function updateScoreDisplay() {
+  document.getElementById('scoreDisplay').textContent = score;
+  document.getElementById('totalDisplay').textContent = currentQ + (answered ? 1 : 0);
+}
+
+function showFinalScore() {
+  const pct = Math.round(score / questions.length * 100);
+  let msg = pct >= 80 ? '🌟 Outstanding, Brianna!' : pct >= 60 ? '👍 Good job!' : '💪 Keep studying — you\'ve got this!';
+  setTimeout(() => {
+    document.getElementById('nextBtn').style.display = 'none';
+    document.getElementById('quizFeedback').innerHTML = `
+      <div style="text-align:center;padding:20px;">
+        <div style="font-size:3rem;margin-bottom:12px;">${pct >= 80 ? '🏆' : pct >= 60 ? '⭐' : '📚'}</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:2rem;color:var(--accent3);">${pct}%</div>
+        <div style="font-size:1.2rem;font-weight:800;margin:8px 0;">${msg}</div>
+        <div style="color:var(--muted);margin-bottom:20px;">You got ${score} out of ${questions.length} questions correct!</div>
+        <button onclick="initQuiz()" style="background:linear-gradient(135deg,var(--accent1),var(--accent2));border:none;border-radius:50px;padding:14px 32px;color:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;">Try Again! 🔄</button>
+      </div>
+    `;
+    document.getElementById('quizFeedback').style.display = 'block';
+  }, 1500);
+}
+
+// Init quiz silently
+setTimeout(initQuiz, 100);
+
+/* ============================================================
+   CALCULATOR
+   ============================================================ */
+function calcMoles() {
+  const mode = document.getElementById('calcMode').value;
+  const a = parseFloat(document.getElementById('calcA').value);
+  const b = parseFloat(document.getElementById('calcB').value);
+  let result = '', formula = '';
+  if(isNaN(a)||isNaN(b)){document.getElementById('calcResult').innerHTML='<span style="color:var(--accent1)">Please fill in both fields!</span>';return;}
+  if(mode==='mass_to_moles'){result=(a/b).toFixed(4);formula=`n = m ÷ M = ${a} ÷ ${b} = <strong style="color:var(--accent4)">${result} mol</strong>`;}
+  else if(mode==='moles_to_mass'){result=(a*b).toFixed(4);formula=`m = n × M = ${a} × ${b} = <strong style="color:var(--accent4)">${result} g</strong>`;}
+  else if(mode==='moles_to_particles'){result=(a*6.022e23).toExponential(3);formula=`N = n × 6.022×10²³ = ${a} × 6.022×10²³ = <strong style="color:var(--accent4)">${result} particles</strong>`;}
+  else if(mode==='particles_to_moles'){result=(a/6.022e23).toExponential(3);formula=`n = N ÷ 6.022×10²³ = ${a} ÷ 6.022×10²³ = <strong style="color:var(--accent4)">${result} mol</strong>`;}
+  document.getElementById('calcResult').innerHTML = formula;
+}
+
+function calcPH() {
+  const h = parseFloat(document.getElementById('phInput').value);
+  if(isNaN(h)||h<=0){document.getElementById('phResult').innerHTML='<span style="color:var(--accent1)">Enter a valid [H⁺] concentration!</span>';return;}
+  const ph = -Math.log10(h);
+  const type = ph<7?'Acidic 🍋':ph===7?'Neutral 💧':'Basic 🧼';
+  const color = ph<7?'var(--accent1)':ph>7?'var(--accent2)':'var(--accent4)';
+  document.getElementById('phResult').innerHTML=`pH = -log[H⁺] = -log(${h}) = <strong style="color:${color}">${ph.toFixed(2)}</strong> → ${type}`;
+}
+
+function calcGas() {
+  const law = document.getElementById('gasLaw').value;
+  const P1=parseFloat(document.getElementById('gP1').value);
+  const V1=parseFloat(document.getElementById('gV1').value);
+  const T1=parseFloat(document.getElementById('gT1').value);
+  const P2=parseFloat(document.getElementById('gP2').value);
+  const V2=parseFloat(document.getElementById('gV2').value);
+  const T2=parseFloat(document.getElementById('gT2').value);
+  let result='';
+  if(law==='boyle'){
+    if(!isNaN(P1)&&!isNaN(V1)&&!isNaN(P2)){const v2=(P1*V1)/P2;result=`V₂ = P₁V₁/P₂ = (${P1}×${V1})/${P2} = <strong style="color:var(--accent4)">${v2.toFixed(3)} L</strong>`;}
+    else if(!isNaN(P1)&&!isNaN(V1)&&!isNaN(V2)){const p2=(P1*V1)/V2;result=`P₂ = P₁V₁/V₂ = (${P1}×${V1})/${V2} = <strong style="color:var(--accent4)">${p2.toFixed(3)} atm</strong>`;}
+    else result='<span style="color:var(--accent1)">Fill P₁, V₁, and either P₂ or V₂</span>';
+  } else if(law==='charles'){
+    if(!isNaN(V1)&&!isNaN(T1)&&!isNaN(T2)){const v2=(V1*T2)/T1;result=`V₂ = V₁T₂/T₁ = (${V1}×${T2})/${T1} = <strong style="color:var(--accent4)">${v2.toFixed(3)} L</strong>`;}
+    else result='<span style="color:var(--accent1)">Fill V₁, T₁, T₂ (in Kelvin!)</span>';
+  } else if(law==='gayLussac'){
+    if(!isNaN(P1)&&!isNaN(T1)&&!isNaN(T2)){const p2=(P1*T2)/T1;result=`P₂ = P₁T₂/T₁ = (${P1}×${T2})/${T1} = <strong style="color:var(--accent4)">${p2.toFixed(3)} atm</strong>`;}
+    else result='<span style="color:var(--accent1)">Fill P₁, T₁, T₂ (in Kelvin!)</span>';
+  }
+  document.getElementById('gasResult').innerHTML=result;
+}
+
+function updateCalcLabels() {
+  const mode = document.getElementById('calcMode').value;
+  const labels = {
+    mass_to_moles: ['Mass (g)', 'Molar Mass (g/mol)'],
+    moles_to_mass: ['Moles (mol)', 'Molar Mass (g/mol)'],
+    moles_to_particles: ['Moles (mol)', "Avogadro's # (auto)"],
+    particles_to_moles: ['Particles (N)', "Avogadro's # (auto)"],
+  };
+  const [lA, lB] = labels[mode];
+  document.getElementById('labelA').textContent = lA;
+  document.getElementById('labelB').textContent = lB;
+  if(mode.includes('particles')) { document.getElementById('calcB').value='6.022e23'; document.getElementById('calcB').disabled=true; }
+  else { document.getElementById('calcB').value=''; document.getElementById('calcB').disabled=false; }
+}
+
+/* ============================================================
+   FLASHCARDS
+   ============================================================ */
+const flashcards = [
+  {front:'What is an atom?', back:'The smallest unit of an element that still has the chemical properties of that element.'},
+  {front:'What is the atomic number?', back:'The number of protons in an atom\'s nucleus. It defines what element the atom is.'},
+  {front:'What is an isotope?', back:'Atoms of the same element with the same number of protons but different numbers of neutrons.'},
+  {front:'What is ionic bonding?', back:'A bond formed when one atom transfers electrons to another — between a metal and nonmetal. Creates ions with opposite charges that attract.'},
+  {front:'What is covalent bonding?', back:'A bond where two nonmetal atoms SHARE electrons. Can be single (2e⁻), double (4e⁻), or triple (6e⁻).'},
+  {front:'What is the mole?', back:'A counting unit equal to 6.022 × 10²³ particles (Avogadro\'s number). Like a "dozen" but much bigger!'},
+  {front:'Formula for moles from mass?', back:'n = m ÷ M  →  moles = mass (g) ÷ molar mass (g/mol)'},
+  {front:'What is pH?', back:'A scale from 0–14 measuring acidity. pH < 7 = acidic, pH 7 = neutral, pH > 7 = basic.'},
+  {front:'What is Boyle\'s Law?', back:'At constant temperature: P₁V₁ = P₂V₂. Pressure and volume are inversely related.'},
+  {front:'What is Charles\'s Law?', back:'At constant pressure: V₁/T₁ = V₂/T₂. Volume and temperature are directly related (T in Kelvin!).'},
+  {front:'What are the 5 reaction types?', back:'1. Synthesis (A+B→AB)\n2. Decomposition (AB→A+B)\n3. Single Replacement\n4. Double Replacement\n5. Combustion'},
+  {front:'What is electronegativity?', back:'The ability of an atom to attract shared electrons in a bond. Fluorine is the most electronegative element!'},
+  {front:'What is the octet rule?', back:'Atoms are most stable when they have 8 electrons in their outer shell (like noble gases). This drives bonding!'},
+  {front:'What is Avogadro\'s number?', back:'6.022 × 10²³ — the number of particles in exactly 1 mole of any substance.'},
+  {front:'What is neutralization?', back:'The reaction between an acid and a base to produce salt and water:\nAcid + Base → Salt + H₂O'},
+  {front:'What is the difference between strong and weak acids?', back:'Strong acids fully dissociate in water (e.g. HCl). Weak acids only partially dissociate (e.g. vinegar CH₃COOH).'},
+  {front:'What is molar mass?', back:'The mass of 1 mole of a substance in g/mol. Found by adding atomic masses from the periodic table.'},
+  {front:'Define exothermic reaction', back:'A reaction that RELEASES energy (heat) to the surroundings. Products have less energy than reactants. Example: burning wood.'},
+  {front:'Define endothermic reaction', back:'A reaction that ABSORBS energy from the surroundings. Products have more energy than reactants. Example: photosynthesis.'},
+  {front:'What is sublimation?', back:'The phase change directly from SOLID to GAS, skipping the liquid phase. Example: dry ice (solid CO₂).'},
+];
+let fcIndex=0, fcFlipped=false;
+
+function renderFlashcard() {
+  const fc = flashcards[fcIndex];
+  document.getElementById('fcFront').textContent = fc.front;
+  document.getElementById('fcBack').textContent = fc.back;
+  document.getElementById('fcCard').classList.remove('flipped');
+  document.getElementById('fcCounter').textContent = `${fcIndex+1} / ${flashcards.length}`;
+  fcFlipped=false;
+}
+function flipCard() {
+  document.getElementById('fcCard').classList.toggle('flipped');
+  fcFlipped=!fcFlipped;
+}
+function nextCard() { fcIndex=(fcIndex+1)%flashcards.length; renderFlashcard(); }
+function prevCard() { fcIndex=(fcIndex-1+flashcards.length)%flashcards.length; renderFlashcard(); }
+function shuffleCards() {
+  for(let i=flashcards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcards[i],flashcards[j]]=[flashcards[j],flashcards[i]];}
+  fcIndex=0; renderFlashcard();
+}
+setTimeout(()=>{if(document.getElementById('fcFront'))renderFlashcard();},200);
+
+/* ============================================================
+   STUDY PLANNER
+   ============================================================ */
+const topics = [
+  {id:'t1',name:'⚛️ Atomic Structure',subtopics:['Protons, neutrons, electrons','Bohr model & shells','Isotopes & atomic mass']},
+  {id:'t2',name:'📊 Periodic Table',subtopics:['Groups & periods','Periodic trends','Element categories']},
+  {id:'t3',name:'🔗 Chemical Bonding',subtopics:['Ionic bonding','Covalent bonding','Metallic bonding','Polarity']},
+  {id:'t4',name:'🔥 Chemical Reactions',subtopics:['5 reaction types','Balancing equations','Signs of reactions']},
+  {id:'t5',name:'⚖️ Stoichiometry',subtopics:['The mole concept','Molar mass calculations','Mole ratios']},
+  {id:'t6',name:'🧴 Acids & Bases',subtopics:['pH scale','Strong vs weak','Neutralization']},
+  {id:'t7',name:'💧 States of Matter',subtopics:['Phase changes','Kinetic Molecular Theory','Gas laws']},
+];
+let plannerData = JSON.parse(localStorage.getItem('briannaChemPlanner')||'{}');
+
+function savePlanner(){localStorage.setItem('briannaChemPlanner',JSON.stringify(plannerData));}
+
+function renderPlanner(){
+  const container=document.getElementById('plannerTopics');
+  if(!container)return;
+  container.innerHTML='';
+  let totalSubs=0, doneSubs=0;
+  topics.forEach(t=>{
+    totalSubs+=t.subtopics.length;
+    t.subtopics.forEach(s=>{ if(plannerData[t.id+s]) doneSubs++; });
+    const topicDone=t.subtopics.filter(s=>plannerData[t.id+s]).length;
+    const pct=Math.round(topicDone/t.subtopics.length*100);
+    const div=document.createElement('div');
+    div.className='card';
+    div.style.marginBottom='16px';
+    div.innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h3 style="font-family:'Fredoka One',cursive;font-size:1.1rem;">${t.name}</h3>
+        <span style="color:${pct===100?'var(--accent4)':'var(--accent3)'};font-weight:800;font-size:0.9rem;">${pct}%</span>
+      </div>
+      <div class="progress-bar" style="margin-bottom:14px;"><div class="progress-fill" style="width:${pct}%;background:${pct===100?'var(--accent4)':'linear-gradient(90deg,var(--accent1),var(--accent2))'}"></div></div>
+      ${t.subtopics.map(s=>`
+        <label style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer;">
+          <input type="checkbox" ${plannerData[t.id+s]?'checked':''} onchange="toggleTopic('${t.id}','${s}',this.checked)"
+            style="width:18px;height:18px;accent-color:var(--accent4);cursor:pointer;">
+          <span style="color:${plannerData[t.id+s]?'var(--accent4)':'var(--muted)'};text-decoration:${plannerData[t.id+s]?'line-through':'none'};font-size:0.95rem;">${s}</span>
+        </label>`).join('')}
+    `;
+    container.appendChild(div);
+  });
+  const overallPct=Math.round(doneSubs/totalSubs*100);
+  document.getElementById('overallPct').textContent=overallPct+'%';
+  document.getElementById('overallBar').style.width=overallPct+'%';
+  document.getElementById('overallMsg').textContent=overallPct===100?'🏆 You\'ve mastered everything, Brianna!':overallPct>=70?'🌟 Almost there — keep going!':overallPct>=40?'💪 Good progress! Keep pushing!':'🚀 Let\'s get started — you\'ve got this!';
+}
+
+function toggleTopic(tid,sub,checked){
+  plannerData[tid+sub]=checked;
+  savePlanner();
+  renderPlanner();
+}
+
+</script>
+</body>
+</html>
